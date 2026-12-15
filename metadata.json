@@ -1,0 +1,6 @@
+{
+  "name": "Gibbles",
+  "description": "Gibbles — Gentle Beginnings for Little Ones. Breathable organic cotton blankets, no-scratch mittens, and quilted nursery bags.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

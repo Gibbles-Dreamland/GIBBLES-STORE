@@ -1,0 +1,519 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag &amp; Checkout — Gibbles</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4f2f63a49d47319b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#FCB812',
+        'light-primary': '#6E3F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8F5400',
+        'light-on-primary-container': '#FFD7B2',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FCB812',
+        'light-on-secondary-container': '#6A4B00',
+        'light-tertiary': '#004F75',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006898',
+        'light-on-tertiary-container': '#C1E2FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F1',
+        'light-on-background': '#1F1B14',
+        'light-surface': '#FFF8F1',
+        'light-surface-dim': '#E1D9CC',
+        'light-surface-bright': '#FFF8F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FBF2E5',
+        'light-surface-container': '#F5EDE0',
+        'light-surface-container-high': '#F0E7DA',
+        'light-surface-container-highest': '#EAE1D5',
+        'light-on-surface': '#1F1B14',
+        'light-surface-variant': '#F4DFCD',
+        'light-on-surface-variant': '#524438',
+        'light-outline': '#857466',
+        'light-outline-variant': '#D7C3B2',
+        'light-inverse-surface': '#343027',
+        'light-inverse-on-surface': '#F8F0E3',
+        'light-inverse-primary': '#FFB86E',
+        'dark-primary': '#FFB86E',
+        'dark-on-primary': '#492900',
+        'dark-primary-container': '#8F5400',
+        'dark-on-primary-container': '#FFD7B2',
+        'dark-secondary': '#FFD07C',
+        'dark-on-secondary': '#412D00',
+        'dark-secondary-container': '#F3AF00',
+        'dark-on-secondary-container': '#634600',
+        'dark-tertiary': '#8CCDFF',
+        'dark-on-tertiary': '#00344E',
+        'dark-tertiary-container': '#006898',
+        'dark-on-tertiary-container': '#C1E2FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130C',
+        'dark-on-background': '#EAE1D5',
+        'dark-surface': '#16130C',
+        'dark-surface-dim': '#16130C',
+        'dark-surface-bright': '#3D3930',
+        'dark-surface-container-lowest': '#110E07',
+        'dark-surface-container-low': '#1F1B14',
+        'dark-surface-container': '#231F17',
+        'dark-surface-container-high': '#2D2A21',
+        'dark-surface-container-highest': '#39342C',
+        'dark-on-surface': '#EAE1D5',
+        'dark-surface-variant': '#524438',
+        'dark-on-surface-variant': '#D7C3B2',
+        'dark-outline': '#9F8E7E',
+        'dark-outline-variant': '#524438',
+        'dark-inverse-surface': '#EAE1D5',
+        'dark-inverse-on-surface': '#343027',
+        'dark-inverse-primary': '#8A5100',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen bg-light-surface flex flex-col relative">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant px-gutter-xl py-gutter-sm text-center">
+      <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+        Free shipping on baby essentials over $50
+      </p>
+    </div>
+
+    <!-- Desktop Sticky Header (identical shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-xl">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="../storefront-homepage-desktop/StorefrontHomepageDesktop.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-full pr-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnmQ464uYYg7LSzIzw327eB6jlLqcvWRCG9k0bxKEmSx9JWyJI9FvapmFcYVllJiWyZ9oYl46e5IvzQ1qEmNA7vOJkPpTvX2LmbG7kG9ZpxlXQ14p7jcshefiPv_yfY1XX-LfcJVAT3LgWcWORz9Eruqc_yxmWQfk9eUZmSdErHTZ6NggsaoE_B3IyYFzPb7WG1J_4PG-6GOTDA_ZMJ7Qgw2R-rXxmN337XD21bCAMUVQQG8Nu098dVqg" alt="Gibbles logo" class="w-10 h-10 rounded-full object-cover border border-light-outline-variant" data-stitch-original-src="6f6e590c9ea96dda===../../uploads/6-facebook-profile-5e5524.png">
+            <span class="font-display text-headline-md text-light-primary" data-design-text-token="headline-md">Gibbles</span>
+          </a>
+
+          <nav aria-label="Primary navigation">
+            <ul class="flex items-center gap-gutter-lg">
+              <li>
+                <a href="../storefront-homepage-desktop/StorefrontHomepageDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Home</a>
+              </li>
+              <li>
+                <a href="../product-catalog-desktop/ProductCatalogDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Shop</a>
+              </li>
+              <li>
+                <a href="../product-catalog-desktop/ProductCatalogDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Blankets</a>
+              </li>
+              <li>
+                <a href="../product-catalog-desktop/ProductCatalogDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Mittens</a>
+              </li>
+              <li>
+                <a href="../product-catalog-desktop/ProductCatalogDesktop.html" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface pb-gutter-xs" data-design-text-token="label-lg">Bags</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <span class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">lock</span>
+            Secure Checkout
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <a href="../product-catalog-desktop/ProductCatalogDesktop.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to catalog" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary active:scale-95">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+            Your Bag (<span id="bag-header-count" class="tabular-nums">2</span>)
+          </h1>
+        </div>
+
+        <a href="../product-catalog-desktop/ProductCatalogDesktop.html" class="font-label text-label-lg text-light-primary hover:underline" data-design-text-token="label-lg">
+          Continue Shopping
+        </a>
+      </div>
+
+      <!-- 2-Column Bag & Checkout -->
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Shipping Progress, Bag Items, Gift Note (7 cols) -->
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Free Shipping Banner -->
+          <section aria-label="Shipping progress" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">local_shipping</span>
+              <p id="shipping-status-text" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+                Free shipping unlocked on this order
+              </p>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
+              <div id="shipping-progress-bar" class="h-full rounded-full bg-light-primary w-full"></div>
+            </div>
+          </section>
+
+          <!-- Bag Items -->
+          <section aria-label="Items in your bag" class="flex flex-col gap-gutter-md">
+
+            <!-- Item 1 -->
+            <article data-bag-item data-unit-price="34" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex gap-gutter-lg items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDiV3isPeT_3O_hxef0lpDiGtSXtBmw8NMvFBPjjsP0TtVjbVOWKzu2cpNyTT5K2OjegKplWhNUYKMXuAK8bF_HolYPbm3d9abiKe2qLHd_qO_iIqrISMUS7o48_JZI9KHCY6Cl6U-fAc5JeoL3LfOeaSgzMWwZuWOcxTEoAegd_avnk1va6CvoRk4kVXLXKYicXl7-ZbWcmHJf4VlkaHm666OljiNAgFk7NC0prvKsS_9YhS45Z_N_Vj4M2Ow" alt="Cloud Knit Blanket" class="w-24 h-24 rounded object-cover bg-light-surface-container-low shrink-0" data-stitch-original-src="9f9cdfc068dc3e0e===../../images/prod_cloud_blanket.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Cloud Knit Blanket</h2>
+                  <button type="button" data-remove-item aria-label="Remove Cloud Knit Blanket" class="text-light-on-surface-variant hover:text-light-error p-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Warm Cream • Crib (30&#34; × 40&#34;)</p>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <div class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-xs py-gutter-xs gap-gutter-sm">
+                    <button type="button" data-qty-minus aria-label="Decrease Cloud Knit Blanket quantity" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">remove</span>
+                    </button>
+                    <span data-item-qty class="font-label text-label-md text-light-on-surface tabular-nums min-w-5 text-center" data-design-text-token="label-md">1</span>
+                    <button type="button" data-qty-plus aria-label="Increase Cloud Knit Blanket quantity" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <span data-item-total class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$34.00</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article data-bag-item data-unit-price="16" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex gap-gutter-lg items-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDikr3BFy4UlfeTfwHzUCueQoTgv5u25JRjEHJw93WmeNsuWCjmn1jLnGB5Z7bzvbuLH3Dyl3US_QbcuGee1T4Ohv6IBtI3RHtXfvEH29iOJbIVwsN54UmcOFreEs_cTCKiA_Ht5fY_8y4AiRsR5ppGAOMBE461-kJDcnZ7oJh7rCna0doN7hEwfsuxRc0kKn2gxPo9H6fKMMJ-fEGSZ445G_W1OHcypRy1DPln0TNY6uPwKNlRdCe5Ddbnv1aeeTw" alt="Honeycomb Mittens" class="w-24 h-24 rounded object-cover bg-light-surface-container-low shrink-0" data-stitch-original-src="135382b863e56f2d===../../images/prod_honeycomb_mittens.jpg">
+              <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-sm">
+                  <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Honeycomb Mittens</h2>
+                  <button type="button" data-remove-item aria-label="Remove Honeycomb Mittens" class="text-light-on-surface-variant hover:text-light-error p-gutter-xs">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Soft Marigold • 0–6 Months</p>
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+                  <div class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-xs py-gutter-xs gap-gutter-sm">
+                    <button type="button" data-qty-minus aria-label="Decrease Honeycomb Mittens quantity" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">remove</span>
+                    </button>
+                    <span data-item-qty class="font-label text-label-md text-light-on-surface tabular-nums min-w-5 text-center" data-design-text-token="label-md">1</span>
+                    <button type="button" data-qty-plus aria-label="Increase Honeycomb Mittens quantity" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-light-on-surface hover:bg-light-surface-container">
+                      <span class="material-symbols-outlined text-label-lg" aria-hidden="true">add</span>
+                    </button>
+                  </div>
+                  <span data-item-total class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$16.00</span>
+                </div>
+              </div>
+            </article>
+
+          </section>
+
+          <!-- Gift Note Toggle -->
+          <section aria-label="Gift options" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <label class="flex items-center gap-gutter-sm cursor-pointer">
+              <input id="gift-note-checkbox" type="checkbox" class="w-4 h-4 rounded-sm border-light-outline text-light-primary focus:ring-light-primary">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">
+                Add a free handwritten gift note
+              </span>
+            </label>
+            <div id="gift-note-box" hidden>
+              <textarea rows="2" aria-label="Gift message" placeholder="Write a warm message for the parents..." class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary"></textarea>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Delivery, Payment & Order Summary (5 cols) -->
+        <aside aria-label="Checkout summary" class="col-span-5 flex flex-col gap-gutter-lg">
+
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">
+              Delivery &amp; Payment
+            </h2>
+
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Ship to</span>
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Maya Lin</span>
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">418 Willow Lane, Portland, OR 97205</span>
+              </div>
+              <button type="button" class="font-label text-label-md text-light-primary hover:underline" data-design-text-token="label-md">Edit</button>
+            </div>
+
+            <hr class="border-light-outline-variant">
+
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Card details</span>
+              <div class="grid grid-cols-1 gap-gutter-sm">
+                <input type="text" aria-label="Card number" value="4242 •••• •••• 4242" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <div class="grid grid-cols-2 gap-gutter-sm">
+                  <input type="text" aria-label="Expiration date" value="09 / 28" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <input type="text" aria-label="Security code" value="842" class="w-full rounded bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Summary -->
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Subtotal</span>
+                <span id="summary-subtotal" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$50.00</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Shipping</span>
+                <span id="summary-shipping" class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">Free</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Estimated tax</span>
+                <span id="summary-tax" class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">$4.00</span>
+              </div>
+              <hr class="border-light-outline-variant my-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Total</span>
+                <span id="summary-total" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$54.00</span>
+              </div>
+            </div>
+
+            <!-- COMPONENT: button-primary -->
+            <button id="pay-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95">
+              <span id="pay-btn-label" data-design-text-token="label-lg" class="tabular-nums">Pay $54.00</span>
+            </button>
+
+            <p class="flex items-center justify-center gap-gutter-xs font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">verified_user</span>
+              Encrypted checkout • 30-day gentle returns
+            </p>
+          </div>
+
+          <!-- Order Confirmation Banner -->
+          <section id="order-confirmed" hidden aria-live="polite" class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-lg text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Order #GB-4821 Confirmed</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Thank you for shopping with Gibbles! Your baby essentials are being wrapped with care.
+            </p>
+            <a href="../storefront-homepage-desktop/StorefrontHomepageDesktop.html" class="mt-gutter-xs inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-sm font-label text-label-md">
+              <span data-design-text-token="label-md">Continue Shopping</span>
+            </a>
+          </section>
+
+        </aside>
+
+      </div>
+
+    </main>
+
+    <!-- Desktop Footer (identical shell) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-display text-title-lg text-light-primary" data-design-text-token="title-lg">Gibbles</span>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">• Gentle Beginnings for Little Ones</span>
+        </div>
+        <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">
+          © 2026 Gibbles Baby Boutique
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var giftCheckbox = document.getElementById('gift-note-checkbox');
+      var giftBox = document.getElementById('gift-note-box');
+      if (giftCheckbox && giftBox) {
+        giftCheckbox.addEventListener('change', function () {
+          giftBox.hidden = !giftCheckbox.checked;
+        });
+      }
+
+      function recalculateTotals() {
+        var items = document.querySelectorAll('[data-bag-item]');
+        var totalQty = 0;
+        var subtotal = 0;
+
+        items.forEach(function (item) {
+          if (item.hidden) return;
+          var unit = Number(item.getAttribute('data-unit-price') || 0);
+          var qtyEl = item.querySelector('[data-item-qty]');
+          var itemTotalEl = item.querySelector('[data-item-total]');
+          var qty = Number(qtyEl ? qtyEl.textContent : 1);
+          totalQty += qty;
+          var lineTotal = unit * qty;
+          subtotal += lineTotal;
+          if (itemTotalEl) itemTotalEl.textContent = '$' + lineTotal.toFixed(2);
+        });
+
+        var shipping = subtotal >= 50 || subtotal === 0 ? 0 : 6;
+        var tax = subtotal * 0.08;
+        var total = subtotal + shipping + tax;
+
+        var headerCountEl = document.getElementById('bag-header-count');
+        var subtotalEl = document.getElementById('summary-subtotal');
+        var shippingEl = document.getElementById('summary-shipping');
+        var taxEl = document.getElementById('summary-tax');
+        var totalEl = document.getElementById('summary-total');
+        var payLabelEl = document.getElementById('pay-btn-label');
+        var shipTextEl = document.getElementById('shipping-status-text');
+        var shipBarEl = document.getElementById('shipping-progress-bar');
+
+        if (headerCountEl) headerCountEl.textContent = String(totalQty);
+        if (subtotalEl) subtotalEl.textContent = '$' + subtotal.toFixed(2);
+        if (shippingEl) shippingEl.textContent = shipping === 0 ? 'Free' : '$' + shipping.toFixed(2);
+        if (taxEl) taxEl.textContent = '$' + tax.toFixed(2);
+        if (totalEl) totalEl.textContent = '$' + total.toFixed(2);
+        if (payLabelEl) payLabelEl.textContent = 'Pay $' + total.toFixed(2);
+
+        if (shipTextEl && shipBarEl) {
+          if (subtotal >= 50) {
+            shipTextEl.textContent = 'Free shipping unlocked on this order';
+            shipBarEl.style.width = '100%';
+          } else {
+            var remaining = Math.max(0, 50 - subtotal);
+            shipTextEl.textContent = 'Add $' + remaining.toFixed(2) + ' more for free shipping';
+            shipBarEl.style.width = Math.min(100, (subtotal / 50) * 100) + '%';
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-bag-item]').forEach(function (item) {
+        var minusBtn = item.querySelector('[data-qty-minus]');
+        var plusBtn = item.querySelector('[data-qty-plus]');
+        var removeBtn = item.querySelector('[data-remove-item]');
+        var qtyEl = item.querySelector('[data-item-qty]');
+
+        if (minusBtn && qtyEl) {
+          minusBtn.addEventListener('click', function () {
+            var current = Number(qtyEl.textContent || 1);
+            if (current > 1) {
+              qtyEl.textContent = String(current - 1);
+              recalculateTotals();
+            }
+          });
+        }
+        if (plusBtn && qtyEl) {
+          plusBtn.addEventListener('click', function () {
+            var current = Number(qtyEl.textContent || 1);
+            qtyEl.textContent = String(current + 1);
+            recalculateTotals();
+          });
+        }
+        if (removeBtn) {
+          removeBtn.addEventListener('click', function () {
+            item.hidden = true;
+            recalculateTotals();
+          });
+        }
+      });
+
+      var payBtn = document.getElementById('pay-btn');
+      var confirmedEl = document.getElementById('order-confirmed');
+      if (payBtn && confirmedEl) {
+        payBtn.addEventListener('click', function () {
+          confirmedEl.hidden = false;
+          payBtn.disabled = true;
+          payBtn.classList.add('opacity-60');
+          confirmedEl.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

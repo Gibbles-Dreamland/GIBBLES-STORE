@@ -1,0 +1,264 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile, saved product IDs, and shipping details.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the customer.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Customer display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Customer email address.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "shippingName": {
+          "type": "string",
+          "description": "Recipient name for deliveries.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "shippingAddress": {
+          "type": "string",
+          "description": "Default shipping street, city, and postal address.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "savedProductIds": {
+          "type": "array",
+          "description": "Bounded list of product IDs saved by the customer (max 50)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "shippingName",
+        "shippingAddress",
+        "savedProductIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BagLineItem": {
+      "title": "BagLineItem",
+      "description": "An item saved inside an authenticated customer's shopping bag.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "Composite key for product, color, and size.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "description": "Product catalog identifier.",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "description": "Product display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "image": {
+          "type": "string",
+          "description": "Product thumbnail URL.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "color": {
+          "type": "string",
+          "description": "Selected colorway.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "sizeLabel": {
+          "type": "string",
+          "description": "Selected size label.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "unitPrice": {
+          "type": "number",
+          "description": "Unit price in USD."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "Quantity in bag (1 to 50)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last bag update."
+        }
+      },
+      "required": [
+        "key",
+        "userId",
+        "productId",
+        "name",
+        "image",
+        "color",
+        "sizeLabel",
+        "unitPrice",
+        "quantity",
+        "updatedAt"
+      ]
+    },
+    "CustomerOrder": {
+      "title": "CustomerOrder",
+      "description": "Placed boutique order belonging to an authenticated customer.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "description": "Human-readable order code (e.g., GB-4821).",
+          "minLength": 4,
+          "maxLength": 24
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified customer email.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "shipToName": {
+          "type": "string",
+          "description": "Recipient name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "shipToAddress": {
+          "type": "string",
+          "description": "Delivery destination address.",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "giftNote": {
+          "type": "string",
+          "description": "Optional handwritten gift message.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "itemsSummary": {
+          "type": "array",
+          "description": "Bounded summary lines for ordered items (1 to 30)."
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Total item quantity in the order."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal before shipping and tax."
+        },
+        "shipping": {
+          "type": "number",
+          "description": "Shipping fee."
+        },
+        "tax": {
+          "type": "number",
+          "description": "Estimated tax amount."
+        },
+        "total": {
+          "type": "number",
+          "description": "Grand total charged."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["placed", "processing", "shipped", "delivered", "cancelled"],
+          "description": "Current fulfillment lifecycle status."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last order update."
+        }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "customerEmail",
+        "shipToName",
+        "shipToAddress",
+        "giftNote",
+        "itemsSummary",
+        "itemCount",
+        "subtotal",
+        "shipping",
+        "tax",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private customer profile containing PII (email, shipping address) and saved product IDs."
+    },
+    "/users/{userId}/bag/{itemKey}": {
+      "schema": {
+        "$ref": "#/entities/BagLineItem"
+      },
+      "description": "Customer shopping bag items scoped under the parent user document."
+    },
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/CustomerOrder"
+      },
+      "description": "Placed customer orders readable by the owning customer or store admin."
+    }
+  }
+}

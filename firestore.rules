@@ -1,0 +1,293 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'mygibbles@gmail.com'
+      );
+    }
+
+    function isValidSavedProductIds(listVal) {
+      return listVal is list &&
+        listVal.size() <= 50 &&
+        (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() >= 1 && listVal[0].size() <= 64));
+    }
+
+    function isValidItemsSummary(listVal) {
+      return listVal is list &&
+        listVal.size() >= 1 &&
+        listVal.size() <= 30 &&
+        listVal[0] is string &&
+        listVal[0].size() >= 1 &&
+        listVal[0].size() <= 200;
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'shippingName',
+          'shippingAddress',
+          'savedProductIds',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'shippingName',
+          'shippingAddress',
+          'savedProductIds',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.uid) &&
+        data.uid == userId &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.shippingName is string && data.shippingName.size() <= 120 &&
+        data.shippingAddress is string && data.shippingAddress.size() <= 300 &&
+        isValidSavedProductIds(data.savedProductIds) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidBagLineItem(data, userId, itemKey) {
+      return data.keys().hasAll([
+          'key',
+          'userId',
+          'productId',
+          'name',
+          'image',
+          'color',
+          'sizeLabel',
+          'unitPrice',
+          'quantity',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'key',
+          'userId',
+          'productId',
+          'name',
+          'image',
+          'color',
+          'sizeLabel',
+          'unitPrice',
+          'quantity',
+          'updatedAt'
+        ]) &&
+        isValidId(data.key) &&
+        data.key == itemKey &&
+        isValidId(data.userId) &&
+        data.userId == userId &&
+        data.productId is string && data.productId.size() >= 1 && data.productId.size() <= 64 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.image is string && data.image.size() >= 1 && data.image.size() <= 500 &&
+        data.color is string && data.color.size() >= 1 && data.color.size() <= 60 &&
+        data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 60 &&
+        (data.unitPrice is int || data.unitPrice is float) && data.unitPrice >= 0 && data.unitPrice <= 10000 &&
+        data.quantity is int && data.quantity >= 1 && data.quantity <= 50 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomerOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber',
+          'userId',
+          'customerEmail',
+          'shipToName',
+          'shipToAddress',
+          'giftNote',
+          'itemsSummary',
+          'itemCount',
+          'subtotal',
+          'shipping',
+          'tax',
+          'total',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderNumber',
+          'userId',
+          'customerEmail',
+          'shipToName',
+          'shipToAddress',
+          'giftNote',
+          'itemsSummary',
+          'itemCount',
+          'subtotal',
+          'shipping',
+          'tax',
+          'total',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 24 &&
+        isValidId(data.userId) &&
+        data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 200 &&
+        data.shipToName is string && data.shipToName.size() >= 1 && data.shipToName.size() <= 120 &&
+        data.shipToAddress is string && data.shipToAddress.size() >= 1 && data.shipToAddress.size() <= 300 &&
+        data.giftNote is string && data.giftNote.size() <= 300 &&
+        isValidItemsSummary(data.itemsSummary) &&
+        data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100 &&
+        (data.subtotal is int || data.subtotal is float) && data.subtotal >= 0 && data.subtotal <= 100000 &&
+        (data.shipping is int || data.shipping is float) && data.shipping >= 0 && data.shipping <= 1000 &&
+        (data.tax is int || data.tax is float) && data.tax >= 0 && data.tax <= 20000 &&
+        (data.total is int || data.total is float) && data.total >= 0 && data.total <= 121000 &&
+        data.status in ['placed', 'processing', 'shipped', 'delivered', 'cancelled'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Private customer profiles (contains PII)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName',
+              'email',
+              'shippingName',
+              'shippingAddress',
+              'savedProductIds',
+              'updatedAt'
+            ])
+          )
+        );
+
+      allow delete: if false;
+
+      // Customer bag subcollection (Master Gate checks parent /users/{userId})
+      match /bag/{itemKey} {
+        allow get: if isValidId(userId) && isValidId(itemKey) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin()) && resource.data.userId == userId;
+
+        allow create: if isValidId(userId) &&
+          isValidId(itemKey) &&
+          isOwner(userId) &&
+          isValidBagLineItem(incoming(), userId, itemKey) &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/users/$(userId));
+
+        allow update: if isValidId(userId) &&
+          isValidId(itemKey) &&
+          isOwner(userId) &&
+          isValidBagLineItem(incoming(), userId, itemKey) &&
+          incoming().key == existing().key &&
+          incoming().userId == existing().userId &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'quantity',
+            'unitPrice',
+            'updatedAt'
+          ]) &&
+          exists(/databases/$(database)/documents/users/$(userId));
+
+        allow delete: if isValidId(userId) &&
+          isValidId(itemKey) &&
+          isOwner(userId) &&
+          exists(/databases/$(database)/documents/users/$(userId));
+      }
+    }
+
+    // Placed customer orders
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) &&
+        (isAdmin() || (isVerifiedUser() && existing().userId == request.auth.uid));
+
+      allow list: if isAdmin() ||
+        (isVerifiedUser() && resource.data.userId == request.auth.uid);
+
+      allow create: if isValidId(orderId) &&
+        isVerifiedUser() &&
+        isValidCustomerOrder(incoming()) &&
+        incoming().userId == request.auth.uid &&
+        incoming().status == 'placed' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(orderId) &&
+        isValidCustomerOrder(incoming()) &&
+        incoming().orderNumber == existing().orderNumber &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            isAdmin() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          ) ||
+          (
+            isVerifiedUser() &&
+            existing().userId == request.auth.uid &&
+            existing().status == 'placed' &&
+            incoming().status == 'cancelled' &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+
+    // Admin registry (read-only by admins; provisioned manually in console)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list, create, update, delete: if false;
+    }
+  }
+}
