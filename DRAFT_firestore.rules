@@ -53,6 +53,22 @@ service cloud.firestore {
         listVal[0].size() <= 200;
     }
 
+    function isValidStringList(listVal, minLen, maxLen, maxItemLen) {
+      return listVal is list &&
+        listVal.size() >= minLen &&
+        listVal.size() <= maxLen &&
+        (listVal.size() == 0 || (listVal[0] is string && listVal[0].size() >= 1 && listVal[0].size() <= maxItemLen));
+    }
+
+    function isValidNumberList(listVal, minLen, maxLen, maxVal) {
+      return listVal is list &&
+        listVal.size() >= minLen &&
+        listVal.size() <= maxLen &&
+        (listVal[0] is int || listVal[0] is float) &&
+        listVal[0] >= 0 &&
+        listVal[0] <= maxVal;
+    }
+
     // --- Entity Validation Blueprints ---
     function isValidUserProfile(data, userId) {
       return data.keys().hasAll([
@@ -117,10 +133,10 @@ service cloud.firestore {
         data.userId == userId &&
         data.productId is string && data.productId.size() >= 1 && data.productId.size() <= 64 &&
         data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
-        data.image is string && data.image.size() >= 1 && data.image.size() <= 500 &&
+        data.image is string && data.image.size() >= 1 && data.image.size() <= 800 &&
         data.color is string && data.color.size() >= 1 && data.color.size() <= 60 &&
         data.sizeLabel is string && data.sizeLabel.size() >= 1 && data.sizeLabel.size() <= 60 &&
-        (data.unitPrice is int || data.unitPrice is float) && data.unitPrice >= 0 && data.unitPrice <= 10000 &&
+        (data.unitPrice is int || data.unitPrice is float) && data.unitPrice >= 0 && data.unitPrice <= 1000000 &&
         data.quantity is int && data.quantity >= 1 && data.quantity <= 50 &&
         data.updatedAt is timestamp;
     }
@@ -168,12 +184,131 @@ service cloud.firestore {
         data.giftNote is string && data.giftNote.size() <= 300 &&
         isValidItemsSummary(data.itemsSummary) &&
         data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 100 &&
-        (data.subtotal is int || data.subtotal is float) && data.subtotal >= 0 && data.subtotal <= 100000 &&
-        (data.shipping is int || data.shipping is float) && data.shipping >= 0 && data.shipping <= 1000 &&
-        (data.tax is int || data.tax is float) && data.tax >= 0 && data.tax <= 20000 &&
-        (data.total is int || data.total is float) && data.total >= 0 && data.total <= 121000 &&
+        (data.subtotal is int || data.subtotal is float) && data.subtotal >= 0 && data.subtotal <= 10000000 &&
+        (data.shipping is int || data.shipping is float) && data.shipping >= 0 && data.shipping <= 100000 &&
+        (data.tax is int || data.tax is float) && data.tax >= 0 && data.tax <= 2000000 &&
+        (data.total is int || data.total is float) && data.total >= 0 && data.total <= 12100000 &&
         data.status in ['placed', 'processing', 'shipped', 'delivered', 'cancelled'] &&
         data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCatalogProduct(data, productId) {
+      return data.keys().hasAll([
+          'id',
+          'order',
+          'active',
+          'name',
+          'subtitle',
+          'category',
+          'price',
+          'organic',
+          'badge',
+          'isBestseller',
+          'rating',
+          'reviewCount',
+          'description',
+          'materialsAndSafety',
+          'careInstructions',
+          'image',
+          'imageAlt',
+          'galleryUrls',
+          'colors',
+          'sizeLabels',
+          'sizePrices',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'order',
+          'active',
+          'name',
+          'subtitle',
+          'category',
+          'price',
+          'organic',
+          'badge',
+          'isBestseller',
+          'rating',
+          'reviewCount',
+          'description',
+          'materialsAndSafety',
+          'careInstructions',
+          'image',
+          'imageAlt',
+          'galleryUrls',
+          'colors',
+          'sizeLabels',
+          'sizePrices',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id.size() <= 64 &&
+        data.id == productId &&
+        data.order is int && data.order >= 0 && data.order <= 9999 &&
+        data.active is bool &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.subtitle is string && data.subtitle.size() <= 120 &&
+        data.category in ['Blankets', 'Mittens', 'Bags', 'Swaddles'] &&
+        (data.price is int || data.price is float) && data.price >= 0 && data.price <= 1000000 &&
+        data.organic is bool &&
+        data.badge in ['', 'Bestseller', 'New', 'Sale', 'Limited'] &&
+        data.isBestseller is bool &&
+        (data.rating is int || data.rating is float) && data.rating >= 0 && data.rating <= 5 &&
+        data.reviewCount is int && data.reviewCount >= 0 && data.reviewCount <= 100000 &&
+        data.description is string && data.description.size() <= 1500 &&
+        data.materialsAndSafety is string && data.materialsAndSafety.size() <= 1000 &&
+        data.careInstructions is string && data.careInstructions.size() <= 1000 &&
+        data.image is string && data.image.size() >= 1 && data.image.size() <= 800 &&
+        data.imageAlt is string && data.imageAlt.size() <= 200 &&
+        isValidStringList(data.galleryUrls, 0, 6, 800) &&
+        isValidStringList(data.colors, 1, 12, 60) &&
+        isValidStringList(data.sizeLabels, 1, 10, 60) &&
+        isValidNumberList(data.sizePrices, 1, 10, 1000000) &&
+        data.sizeLabels.size() == data.sizePrices.size() &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidStoreSettings(data) {
+      return data.keys().hasAll([
+          'currencySymbol',
+          'currencyCode',
+          'announcementText',
+          'freeShippingThreshold',
+          'flatShippingFee',
+          'heroBadge',
+          'heroTitle',
+          'heroSubtitle',
+          'heroImageUrl',
+          'contactEmail',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'currencySymbol',
+          'currencyCode',
+          'announcementText',
+          'freeShippingThreshold',
+          'flatShippingFee',
+          'heroBadge',
+          'heroTitle',
+          'heroSubtitle',
+          'heroImageUrl',
+          'contactEmail',
+          'updatedAt'
+        ]) &&
+        data.currencySymbol in ['$', '₹', '€', '£'] &&
+        data.currencyCode in ['USD', 'INR', 'EUR', 'GBP'] &&
+        data.announcementText is string && data.announcementText.size() <= 160 &&
+        (data.freeShippingThreshold is int || data.freeShippingThreshold is float) && data.freeShippingThreshold >= 0 && data.freeShippingThreshold <= 100000 &&
+        (data.flatShippingFee is int || data.flatShippingFee is float) && data.flatShippingFee >= 0 && data.flatShippingFee <= 10000 &&
+        data.heroBadge is string && data.heroBadge.size() <= 60 &&
+        data.heroTitle is string && data.heroTitle.size() >= 1 && data.heroTitle.size() <= 120 &&
+        data.heroSubtitle is string && data.heroSubtitle.size() <= 300 &&
+        data.heroImageUrl is string && data.heroImageUrl.size() >= 1 && data.heroImageUrl.size() <= 800 &&
+        data.contactEmail is string && data.contactEmail.size() <= 200 &&
         data.updatedAt is timestamp;
     }
 
@@ -280,6 +415,81 @@ service cloud.firestore {
             incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
           )
         );
+
+      allow delete: if false;
+    }
+
+    // Public storefront catalog products (admin-only writes; hidden items admin-only)
+    match /products/{productId} {
+      allow get: if isValidId(productId) && (existing().active == true || isAdmin());
+      allow list: if resource.data.active == true || isAdmin();
+
+      allow create: if isValidId(productId) &&
+        isAdmin() &&
+        isValidCatalogProduct(incoming(), productId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isValidId(productId) &&
+        isAdmin() &&
+        isValidCatalogProduct(incoming(), productId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order',
+          'active',
+          'name',
+          'subtitle',
+          'category',
+          'price',
+          'organic',
+          'badge',
+          'isBestseller',
+          'rating',
+          'reviewCount',
+          'description',
+          'materialsAndSafety',
+          'careInstructions',
+          'image',
+          'imageAlt',
+          'galleryUrls',
+          'colors',
+          'sizeLabels',
+          'sizePrices',
+          'updatedAt'
+        ]);
+
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // Public storefront settings (admin-only writes)
+    match /settings/{settingId} {
+      allow get: if settingId == 'store';
+      allow list: if false;
+
+      allow create: if settingId == 'store' &&
+        isAdmin() &&
+        isValidStoreSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+
+      allow update: if settingId == 'store' &&
+        isAdmin() &&
+        isValidStoreSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'currencySymbol',
+          'currencyCode',
+          'announcementText',
+          'freeShippingThreshold',
+          'flatShippingFee',
+          'heroBadge',
+          'heroTitle',
+          'heroSubtitle',
+          'heroImageUrl',
+          'contactEmail',
+          'updatedAt'
+        ]);
 
       allow delete: if false;
     }

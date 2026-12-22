@@ -1,14 +1,17 @@
-import { Product } from '../types';
+import { formatMoney } from '../data/products';
+import { Product, StoreSettings } from '../types';
 import { ProductImage } from './ProductImage';
 
 interface ProductCardProps {
   product: Product;
+  storeSettings: StoreSettings;
   onOpenProduct: (productId: string) => void;
   onAddToBag: (product: Product) => void;
 }
 
 export function ProductCard({
   product,
+  storeSettings,
   onOpenProduct,
   onAddToBag,
 }: ProductCardProps) {
@@ -50,7 +53,7 @@ export function ProductCard({
 
       <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
         <span className="font-label text-label-lg text-light-on-surface tabular-nums">
-          ${product.price.toFixed(2)}
+          {formatMoney(product.price, storeSettings)}
         </span>
         <button
           type="button"

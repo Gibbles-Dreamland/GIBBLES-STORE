@@ -14,6 +14,8 @@ interface HeaderProps {
   onSearchSubmit: () => void;
   onNavigate: (route: RouteView, category?: ProductCategory | 'All') => void;
   onBackFromContextual: () => void;
+  announcementText: string;
+  contactEmail: string;
 }
 
 export function Header({
@@ -25,6 +27,8 @@ export function Header({
   onSearchSubmit,
   onNavigate,
   onBackFromContextual,
+  announcementText,
+  contactEmail,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, authBusy, signInWithGoogle } = useFirebaseAuth();
@@ -53,11 +57,13 @@ export function Header({
   return (
     <>
       {/* Top Announcement Bar */}
-      <div className="bg-light-surface-container-low border-b border-light-outline-variant px-page-margin md:px-gutter-xl py-gutter-sm text-center">
-        <p className="font-label text-label-md text-light-on-surface-variant">
-          Free shipping on baby essentials over $50
-        </p>
-      </div>
+      {announcementText.trim() && (
+        <div className="bg-light-surface-container-low border-b border-light-outline-variant px-page-margin md:px-gutter-xl py-gutter-sm text-center">
+          <p className="font-label text-label-md text-light-on-surface-variant">
+            {announcementText}
+          </p>
+        </div>
+      )}
 
       {/* Sticky Header */}
       <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
@@ -518,7 +524,7 @@ export function Header({
                   Gentle Beginnings for Little Ones
                 </p>
                 <p className="font-label text-label-md text-light-on-surface-variant mt-gutter-xs">
-                  hello@gibblesbaby.com
+                  {contactEmail}
                 </p>
               </div>
             </div>

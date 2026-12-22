@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
+import { ProductManager } from '../components/ProductManager';
 import { useFirebaseAuth } from '../context/FirebaseContext';
+import { formatMoney } from '../data/products';
 import {
   loadAllOrdersForAdminFromDb,
   loadUserOrdersFromDb,
@@ -8,13 +10,18 @@ import {
 import {
   CustomerOrderRecord,
   OrderStatus,
+  Product,
   ProductCategory,
   RouteView,
   ShippingAddress,
+  StoreSettings,
 } from '../types';
 
 interface OrdersPageProps {
   shippingAddress: ShippingAddress;
+  storeSettings: StoreSettings;
+  onProductsChanged: (products: Product[]) => void;
+  onSettingsChanged: (settings: StoreSettings) => void;
   onNavigate: (route: RouteView, category?: ProductCategory | 'All') => void;
   onNotify: (msg: string) => void;
 }
@@ -52,12 +59,15 @@ const STATUS_BADGE: Record<
 
 export function OrdersPage({
   shippingAddress,
+  storeSettings,
+  onProductsChanged,
+  onSettingsChanged,
   onNavigate,
   onNotify,
 }: OrdersPageProps) {
   const { authReady, user, isAdmin, authBusy, signInWithGoogle, signOutUser } =
     useFirebaseAuth();
-  const [activeTab, setActiveTab] = useState<'mine' | 'store'>('mine');
+  const [activeTab, setActiveTab] = useState<'mine' | 'store' | 'products'>('mine');
   const [myOrders, setMyOrders] = useState<CustomerOrderRecord[]>([]);
   const [storeOrders, setStoreOrders] = useState<CustomerOrderRecord[]>([]);
   const [loading, setLoading] = useState(false);
@@ -216,7 +226,7 @@ export function OrdersPage({
 
           {/* Admin / Customer Tab Switcher */}
           {isAdmin && (
-            <div className="flex items-center gap-gutter-sm">
+            <div className="flex flex-wrap items-center gap-gutter-sm">
               <button
                 type="button"
                 onClick={() => setActiveTab('mine')}
@@ -239,11 +249,31 @@ export function OrdersPage({
               >
                 All Store Orders ({storeOrders.length})
               </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('products')}
+                className={`inline-flex items-center gap-1 rounded-full px-gutter-lg py-gutter-xs font-label text-label-md transition-colors cursor-pointer ${
+                  activeTab === 'products'
+                    ? 'bg-light-primary text-light-on-primary'
+                    : 'bg-light-secondary-container/45 border border-light-secondary-container text-light-primary hover:bg-light-secondary-container/70'
+                }`}
+              >
+                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                  edit_note
+                </span>
+                Edit Products
+              </button>
             </div>
           )}
 
-          {/* Orders List */}
-          {loading ? (
+          {activeTab === 'products' && isAdmin ? (
+            <ProductManager
+              storeSettings={storeSettings}
+              onProductsChanged={onProductsChanged}
+              onSettingsChanged={onSettingsChanged}
+              onNotify={onNotify}
+            />
+          ) : loading ? (
             <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center">
               <p className="font-body text-body-md text-light-on-surface-variant">
                 Loading orders...
@@ -312,7 +342,7 @@ export function OrdersPage({
                           {badge.label}
                         </span>
                         <span className="font-title text-title-md text-light-on-surface tabular-nums">
-                          ${order.total.toFixed(2)}
+                          {formatMoney(order.total, storeSettings)}
                         </span>
                       </div>
                     </div>

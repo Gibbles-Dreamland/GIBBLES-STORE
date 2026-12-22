@@ -5,6 +5,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { useFirebaseAuth } from './context/FirebaseContext';
 import {
+  DEFAULT_STORE_SETTINGS,
   INITIAL_BAG_ITEMS,
   INITIAL_SAVED_IDS,
   INITIAL_SHIPPING_ADDRESS,
@@ -21,7 +22,9 @@ import { SavedItemsPage } from './pages/SavedItemsPage';
 import {
   createOrderInDb,
   ensureAndLoadUserProfile,
+  loadActiveProductsFromDb,
   loadOrSeedBagInDb,
+  loadStoreSettingsFromDb,
   removeBagItemInDb,
   saveUserSavedIdsInDb,
   saveUserShippingAddressInDb,
@@ -34,6 +37,7 @@ import {
   ProductCategory,
   RouteView,
   ShippingAddress,
+  StoreSettings,
 } from './types';
 
 const STORAGE_BAG_KEY = 'gibbles_bag_v1';
@@ -54,6 +58,10 @@ export default function App() {
   const [route, setRoute] = useState<RouteView>('home');
   const [previousRoute, setPreviousRoute] = useState<RouteView>('home');
   const [activeCategory, setActiveCategory] = useState<ProductCategory | 'All'>('All');
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [storeSettings, setStoreSettings] = useState<StoreSettings>(
+    DEFAULT_STORE_SETTINGS
+  );
   const [selectedProductId, setSelectedProductId] = useState<string>(PRODUCTS[0].id);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -97,6 +105,26 @@ export default function App() {
   }, [shippingAddress]);
 
   useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const [liveProducts, liveSettings] = await Promise.all([
+        loadActiveProductsFromDb(),
+        loadStoreSettingsFromDb(),
+      ]);
+      if (cancelled) return;
+      if (liveProducts.length > 0) {
+        setProducts(liveProducts);
+      }
+      if (liveSettings) {
+        setStoreSettings(liveSettings);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
     if (!authReady) return;
     if (!user) {
       syncedUidRef.current = null;
@@ -134,7 +162,7 @@ export default function App() {
           ? 'Shop All Baby Essentials — Gibbles'
           : `${activeCategory} — Gibbles Baby Boutique`,
       product: `${
-        PRODUCTS.find((p) => p.id === selectedProductId)?.name || 'Product'
+        products.find((p) => p.id === selectedProductId)?.name || 'Product'
       } — Gibbles`,
       saved: 'Saved Baby Essentials — Gibbles',
       bag: 'Shopping Bag & Checkout — Gibbles',
@@ -148,7 +176,7 @@ export default function App() {
     if (canonical) canonical.setAttribute('href', currentUrl);
     const ogUrl = document.querySelector('meta[property="og:url"]');
     if (ogUrl) ogUrl.setAttribute('content', currentUrl);
-  }, [activeCategory, route, selectedProductId]);
+  }, [activeCategory, products, route, selectedProductId]);
 
   const showToast = useCallback((message: string) => {
     setToastMessage(message);
@@ -303,7 +331,7 @@ export default function App() {
   );
 
   const handleMoveAllSavedToBag = useCallback(() => {
-    const savedProducts = PRODUCTS.filter((p) => savedIds.includes(p.id));
+    const savedProducts = products.filter((p) => savedIds.includes(p.id));
     if (savedProducts.length === 0) return;
 
     const syncedItems: BagItem[] = [];
@@ -350,7 +378,7 @@ export default function App() {
         savedProducts.length === 1 ? 'item' : 'items'
       } to bag`
     );
-  }, [savedIds, showToast, user]);
+  }, [products, savedIds, showToast, user]);
 
   const handleUpdateAddress = useCallback(
     (addr: ShippingAddress) => {
@@ -369,7 +397,10 @@ export default function App() {
           (sum, item) => sum + item.unitPrice * item.quantity,
           0
         );
-        const shipping = subtotal >= 50 || subtotal === 0 ? 0 : 6;
+        const shipping =
+          subtotal >= storeSettings.freeShippingThreshold || subtotal === 0
+            ? 0
+            : storeSettings.flatShippingFee;
         const tax = subtotal * 0.08;
         const total = subtotal + shipping + tax;
 
@@ -393,7 +424,13 @@ export default function App() {
       showToast(`Order #${confirmation.orderNumber} confirmed`);
       return { ...confirmation, savedToAccount: false };
     },
-    [bagItems, showToast, user]
+    [
+      bagItems,
+      showToast,
+      storeSettings.flatShippingFee,
+      storeSettings.freeShippingThreshold,
+      user,
+    ]
   );
 
   const handleSearchSubmit = useCallback(() => {
@@ -407,8 +444,8 @@ export default function App() {
 
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const selectedProduct =
-    PRODUCTS.find((p) => p.id === selectedProductId) || PRODUCTS[0];
-  const savedProducts = PRODUCTS.filter((p) => savedIds.includes(p.id));
+    products.find((p) => p.id === selectedProductId) || products[0] || PRODUCTS[0];
+  const savedProducts = products.filter((p) => savedIds.includes(p.id));
 
   return (
     <div className="min-h-screen bg-light-surface flex flex-col relative pb-20 md:pb-0">
@@ -421,12 +458,15 @@ export default function App() {
         onSearchSubmit={handleSearchSubmit}
         onNavigate={navigate}
         onBackFromContextual={handleBackFromContextual}
+        announcementText={storeSettings.announcementText}
+        contactEmail={storeSettings.contactEmail}
       />
 
       <main className="flex-1 max-w-7xl w-full mx-auto px-page-margin md:px-gutter-xl py-gutter-lg md:py-section">
         {route === 'home' && (
           <HomePage
-            products={PRODUCTS}
+            products={products}
+            storeSettings={storeSettings}
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
             onOpenProduct={handleOpenProduct}
@@ -437,7 +477,8 @@ export default function App() {
 
         {route === 'catalog' && (
           <CatalogPage
-            products={PRODUCTS}
+            products={products}
+            storeSettings={storeSettings}
             activeCategory={activeCategory}
             searchQuery={searchQuery}
             onCategoryChange={setActiveCategory}
@@ -450,6 +491,7 @@ export default function App() {
         {route === 'product' && (
           <ProductDetailPage
             product={selectedProduct}
+            storeSettings={storeSettings}
             isSaved={savedIds.includes(selectedProduct.id)}
             onToggleSaved={handleToggleSaved}
             onAddToBag={addItemToBag}
@@ -460,6 +502,7 @@ export default function App() {
         {route === 'saved' && (
           <SavedItemsPage
             savedProducts={savedProducts}
+            storeSettings={storeSettings}
             onRemoveSaved={handleRemoveSaved}
             onAddToBag={(product) => addItemToBag(product)}
             onMoveAllToBag={handleMoveAllSavedToBag}
@@ -471,6 +514,7 @@ export default function App() {
         {route === 'bag' && (
           <BagCheckoutPage
             items={bagItems}
+            storeSettings={storeSettings}
             shippingAddress={shippingAddress}
             onUpdateAddress={handleUpdateAddress}
             onUpdateQty={handleUpdateBagQty}
@@ -484,6 +528,11 @@ export default function App() {
         {route === 'orders' && (
           <OrdersPage
             shippingAddress={shippingAddress}
+            storeSettings={storeSettings}
+            onProductsChanged={(nextProducts) =>
+              setProducts(nextProducts.length > 0 ? nextProducts : PRODUCTS)
+            }
+            onSettingsChanged={setStoreSettings}
             onNavigate={navigate}
             onNotify={showToast}
           />

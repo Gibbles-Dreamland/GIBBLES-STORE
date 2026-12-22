@@ -1,9 +1,10 @@
 import { FormEvent, useState } from 'react';
-import { Product, ProductCategory } from '../types';
+import { Product, ProductCategory, StoreSettings } from '../types';
 import { ProductCard } from '../components/ProductCard';
 
 interface CatalogPageProps {
   products: Product[];
+  storeSettings: StoreSettings;
   activeCategory: ProductCategory | 'All';
   searchQuery: string;
   onCategoryChange: (cat: ProductCategory | 'All') => void;
@@ -28,6 +29,7 @@ type SortMode = 'featured' | 'price-asc' | 'price-desc';
 
 export function CatalogPage({
   products,
+  storeSettings,
   activeCategory,
   searchQuery,
   onCategoryChange,
@@ -281,6 +283,7 @@ export function CatalogPage({
                 <ProductCard
                   key={product.id}
                   product={product}
+                  storeSettings={storeSettings}
                   onOpenProduct={onOpenProduct}
                   onAddToBag={onAddToBag}
                 />

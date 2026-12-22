@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { Product, ProductCategory, RouteView } from '../types';
+import { formatMoney } from '../data/products';
+import { Product, ProductCategory, RouteView, StoreSettings } from '../types';
 import { ProductImage } from '../components/ProductImage';
 
 interface ProductDetailPageProps {
   product: Product;
+  storeSettings: StoreSettings;
   isSaved: boolean;
   onToggleSaved: (productId: string) => void;
   onAddToBag: (
@@ -18,6 +20,7 @@ interface ProductDetailPageProps {
 
 export function ProductDetailPage({
   product,
+  storeSettings,
   isSaved,
   onToggleSaved,
   onAddToBag,
@@ -126,7 +129,7 @@ export function ProductDetailPage({
               const isSelected = selectedThumbIdx === idx;
               return (
                 <button
-                  key={thumb.alt}
+                  key={`${thumb.src}-${idx}`}
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setSelectedThumbIdx(idx)}
@@ -161,7 +164,7 @@ export function ProductDetailPage({
                 {product.name}
               </h1>
               <span className="font-headline text-headline-md md:text-headline-lg text-light-primary tabular-nums shrink-0">
-                ${activeSize.price.toFixed(2)}
+                {formatMoney(activeSize.price, storeSettings)}
               </span>
             </div>
 
@@ -303,7 +306,7 @@ export function ProductDetailPage({
                 add_shopping_cart
               </span>
               <span className="tabular-nums">
-                Add to Bag — ${totalButtonPrice.toFixed(2)}
+                Add to Bag — {formatMoney(totalButtonPrice, storeSettings)}
               </span>
             </button>
           </div>

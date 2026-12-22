@@ -98,7 +98,7 @@
           "type": "string",
           "description": "Product thumbnail URL.",
           "minLength": 1,
-          "maxLength": 500
+          "maxLength": 800
         },
         "color": {
           "type": "string",
@@ -114,7 +114,7 @@
         },
         "unitPrice": {
           "type": "number",
-          "description": "Unit price in USD."
+          "description": "Unit price."
         },
         "quantity": {
           "type": "number",
@@ -239,6 +239,230 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "CatalogProduct": {
+      "title": "CatalogProduct",
+      "description": "Storefront product managed by the verified store owner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "URL-safe product identifier matching document ID.",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "order": {
+          "type": "number",
+          "description": "Display sort order (0 to 9999)."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the product is visible in the public store."
+        },
+        "name": {
+          "type": "string",
+          "description": "Product display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Short tagline shown beneath the product name.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Blankets", "Mittens", "Bags", "Swaddles"],
+          "description": "Storefront category."
+        },
+        "price": {
+          "type": "number",
+          "description": "Base display price."
+        },
+        "organic": {
+          "type": "boolean",
+          "description": "Whether product qualifies for the Organic filter."
+        },
+        "badge": {
+          "type": "string",
+          "enum": ["", "Bestseller", "New", "Sale", "Limited"],
+          "description": "Optional corner badge on product photos."
+        },
+        "isBestseller": {
+          "type": "boolean",
+          "description": "Whether product is featured on the homepage bestsellers grid."
+        },
+        "rating": {
+          "type": "number",
+          "description": "Star rating from 0 to 5."
+        },
+        "reviewCount": {
+          "type": "number",
+          "description": "Displayed review count."
+        },
+        "description": {
+          "type": "string",
+          "description": "Full product description.",
+          "minLength": 0,
+          "maxLength": 1500
+        },
+        "materialsAndSafety": {
+          "type": "string",
+          "description": "Materials and safety details accordion text.",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "careInstructions": {
+          "type": "string",
+          "description": "Wash and care accordion text.",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "image": {
+          "type": "string",
+          "description": "Primary product photo URL.",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "imageAlt": {
+          "type": "string",
+          "description": "Accessible description of the primary photo.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "galleryUrls": {
+          "type": "array",
+          "description": "Bounded list of additional gallery photo URLs (max 6)."
+        },
+        "colors": {
+          "type": "array",
+          "description": "Bounded list of available color names (1 to 12)."
+        },
+        "sizeLabels": {
+          "type": "array",
+          "description": "Bounded list of size option labels (1 to 10)."
+        },
+        "sizePrices": {
+          "type": "array",
+          "description": "Bounded list of size option prices matching sizeLabels (1 to 10)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "order",
+        "active",
+        "name",
+        "subtitle",
+        "category",
+        "price",
+        "organic",
+        "badge",
+        "isBestseller",
+        "rating",
+        "reviewCount",
+        "description",
+        "materialsAndSafety",
+        "careInstructions",
+        "image",
+        "imageAlt",
+        "galleryUrls",
+        "colors",
+        "sizeLabels",
+        "sizePrices",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public storefront appearance, currency, shipping threshold, and hero copy.",
+      "type": "object",
+      "properties": {
+        "currencySymbol": {
+          "type": "string",
+          "enum": ["$", "₹", "€", "£"],
+          "description": "Display currency symbol."
+        },
+        "currencyCode": {
+          "type": "string",
+          "enum": ["USD", "INR", "EUR", "GBP"],
+          "description": "Display currency code."
+        },
+        "announcementText": {
+          "type": "string",
+          "description": "Top announcement bar text.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "freeShippingThreshold": {
+          "type": "number",
+          "description": "Order subtotal required for free shipping."
+        },
+        "flatShippingFee": {
+          "type": "number",
+          "description": "Shipping fee applied below free shipping threshold."
+        },
+        "heroBadge": {
+          "type": "string",
+          "description": "Homepage hero eyebrow label.",
+          "minLength": 0,
+          "maxLength": 60
+        },
+        "heroTitle": {
+          "type": "string",
+          "description": "Homepage hero main headline.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "heroSubtitle": {
+          "type": "string",
+          "description": "Homepage hero supporting sentence.",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "description": "Homepage hero banner photo URL.",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "contactEmail": {
+          "type": "string",
+          "description": "Store support email address.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last settings update."
+        }
+      },
+      "required": [
+        "currencySymbol",
+        "currencyCode",
+        "announcementText",
+        "freeShippingThreshold",
+        "flatShippingFee",
+        "heroBadge",
+        "heroTitle",
+        "heroSubtitle",
+        "heroImageUrl",
+        "contactEmail",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -259,6 +483,18 @@
         "$ref": "#/entities/CustomerOrder"
       },
       "description": "Placed customer orders readable by the owning customer or store admin."
+    },
+    "/products/{productId}": {
+      "schema": {
+        "$ref": "#/entities/CatalogProduct"
+      },
+      "description": "Public storefront catalog products (active items readable by everyone; all writes and hidden items restricted to store admin)."
+    },
+    "/settings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/StoreSettings"
+      },
+      "description": "Public storefront settings document (settings/store); writable only by store admin."
     }
   }
 }

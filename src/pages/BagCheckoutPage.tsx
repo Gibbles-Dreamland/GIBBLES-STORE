@@ -1,16 +1,19 @@
 import { useState } from 'react';
 import { useFirebaseAuth } from '../context/FirebaseContext';
+import { formatMoney } from '../data/products';
 import {
   BagItem,
   OrderConfirmation,
   ProductCategory,
   RouteView,
   ShippingAddress,
+  StoreSettings,
 } from '../types';
 import { ProductImage } from '../components/ProductImage';
 
 interface BagCheckoutPageProps {
   items: BagItem[];
+  storeSettings: StoreSettings;
   shippingAddress: ShippingAddress;
   onUpdateAddress: (addr: ShippingAddress) => void;
   onUpdateQty: (key: string, delta: number) => void;
@@ -22,6 +25,7 @@ interface BagCheckoutPageProps {
 
 export function BagCheckoutPage({
   items,
+  storeSettings,
   shippingAddress,
   onUpdateAddress,
   onUpdateQty,
@@ -50,11 +54,14 @@ export function BagCheckoutPage({
     (sum, item) => sum + item.unitPrice * item.quantity,
     0
   );
-  const shipping = subtotal >= 50 || subtotal === 0 ? 0 : 6;
+  const threshold = storeSettings.freeShippingThreshold;
+  const shipping =
+    subtotal >= threshold || subtotal === 0 ? 0 : storeSettings.flatShippingFee;
   const tax = subtotal * 0.08;
   const total = subtotal + shipping + tax;
-  const remainingForFreeShipping = Math.max(0, 50 - subtotal);
-  const progressPct = Math.min(100, (subtotal / 50) * 100);
+  const remainingForFreeShipping = Math.max(0, threshold - subtotal);
+  const progressPct =
+    threshold > 0 ? Math.min(100, (subtotal / threshold) * 100) : 100;
 
   const handleSaveAddress = () => {
     if (draftName.trim() && draftAddress.trim()) {
@@ -132,9 +139,9 @@ export function BagCheckoutPage({
                 local_shipping
               </span>
               <p className="font-label text-label-md text-light-on-surface">
-                {subtotal >= 50
+                {subtotal >= threshold
                   ? 'Free shipping unlocked on this order'
-                  : `Add $${remainingForFreeShipping.toFixed(2)} more for free shipping`}
+                  : `Add ${formatMoney(remainingForFreeShipping, storeSettings)} more for free shipping`}
               </p>
             </div>
             <div className="w-full h-2 rounded-full bg-light-surface-container-highest overflow-hidden">
@@ -217,7 +224,7 @@ export function BagCheckoutPage({
                         </button>
                       </div>
                       <span className="font-title text-title-md text-light-on-surface tabular-nums">
-                        ${(item.unitPrice * item.quantity).toFixed(2)}
+                        {formatMoney(item.unitPrice * item.quantity, storeSettings)}
                       </span>
                     </div>
                   </div>
@@ -429,7 +436,7 @@ export function BagCheckoutPage({
                   Subtotal
                 </span>
                 <span className="font-label text-label-lg text-light-on-surface tabular-nums">
-                  ${subtotal.toFixed(2)}
+                  {formatMoney(subtotal, storeSettings)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
@@ -437,7 +444,7 @@ export function BagCheckoutPage({
                   Shipping
                 </span>
                 <span className="font-label text-label-lg text-light-primary tabular-nums">
-                  {shipping === 0 ? 'Free' : `$${shipping.toFixed(2)}`}
+                  {shipping === 0 ? 'Free' : formatMoney(shipping, storeSettings)}
                 </span>
               </div>
               <div className="flex items-center justify-between">
@@ -445,7 +452,7 @@ export function BagCheckoutPage({
                   Estimated tax
                 </span>
                 <span className="font-label text-label-lg text-light-on-surface tabular-nums">
-                  ${tax.toFixed(2)}
+                  {formatMoney(tax, storeSettings)}
                 </span>
               </div>
               <hr className="border-light-outline-variant my-gutter-xs" />
@@ -454,7 +461,7 @@ export function BagCheckoutPage({
                   Total
                 </span>
                 <span className="font-headline text-headline-md text-light-on-surface tabular-nums">
-                  ${total.toFixed(2)}
+                  {formatMoney(total, storeSettings)}
                 </span>
               </div>
             </div>
@@ -466,7 +473,9 @@ export function BagCheckoutPage({
               className="w-full inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
               <span className="tabular-nums">
-                {submittingOrder ? 'Placing Order...' : `Pay $${total.toFixed(2)}`}
+                {submittingOrder
+                  ? 'Placing Order...'
+                  : `Pay ${formatMoney(total, storeSettings)}`}
               </span>
             </button>
 

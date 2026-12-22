@@ -1,11 +1,12 @@
 import { FormEvent, useState } from 'react';
-import { CATEGORY_CARDS, HERO_IMAGE_URL } from '../data/products';
-import { Product, ProductCategory, RouteView } from '../types';
+import { CATEGORY_CARDS } from '../data/products';
+import { Product, ProductCategory, RouteView, StoreSettings } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImage } from '../components/ProductImage';
 
 interface HomePageProps {
   products: Product[];
+  storeSettings: StoreSettings;
   searchQuery: string;
   onSearchChange: (q: string) => void;
   onOpenProduct: (productId: string) => void;
@@ -23,6 +24,7 @@ const FILTER_OPTIONS: Array<ProductCategory | 'All'> = [
 
 export function HomePage({
   products,
+  storeSettings,
   searchQuery,
   onSearchChange,
   onOpenProduct,
@@ -93,16 +95,18 @@ export function HomePage({
       <section aria-label="Featured collection">
         <div className="rounded-xl bg-light-surface-container-low border border-light-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
           <div className="order-2 md:order-1 md:col-span-5 p-gutter-lg md:p-gutter-xl flex flex-col justify-center items-start gap-gutter-md md:gap-gutter-lg">
-            <span className="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">
-              Newborn Collection
-            </span>
+            {storeSettings.heroBadge.trim() && (
+              <span className="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-label text-label-md">
+                {storeSettings.heroBadge}
+              </span>
+            )}
 
             <div className="flex flex-col gap-gutter-xs md:gap-gutter-sm">
               <h1 className="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
-                Gentle Beginnings for Little Ones
+                {storeSettings.heroTitle}
               </h1>
               <p className="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
-                Breathable organic cotton blankets, no-scratch mittens, and quilted bags made for everyday comfort.
+                {storeSettings.heroSubtitle}
               </p>
             </div>
 
@@ -125,7 +129,7 @@ export function HomePage({
 
           <div className="order-1 md:order-2 md:col-span-7 h-48 md:h-96 bg-light-surface-container overflow-hidden">
             <ProductImage
-              src={HERO_IMAGE_URL}
+              src={storeSettings.heroImageUrl}
               alt="Folded organic cotton baby blanket, soft knit mittens, and quilted nursery bag"
               fallbackLabel="Gibbles Newborn Collection"
               className="w-full h-full object-cover"
@@ -237,6 +241,7 @@ export function HomePage({
               <ProductCard
                 key={product.id}
                 product={product}
+                storeSettings={storeSettings}
                 onOpenProduct={onOpenProduct}
                 onAddToBag={onAddToBag}
               />

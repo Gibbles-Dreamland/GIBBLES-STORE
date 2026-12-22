@@ -1,33 +1,59 @@
-import { BagItem, Product, ShippingAddress } from '../types';
+import { BagItem, Product, ShippingAddress, StoreSettings } from '../types';
 
-export const BRAND_LOGO_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDnmQ464uYYg7LSzIzw327eB6jlLqcvWRCG9k0bxKEmSx9JWyJI9FvapmFcYVllJiWyZ9oYl46e5IvzQ1qEmNA7vOJkPpTvX2LmbG7kG9ZpxlXQ14p7jcshefiPv_yfY1XX-LfcJVAT3LgWcWORz9Eruqc_yxmWQfk9eUZmSdErHTZ6NggsaoE_B3IyYFzPb7WG1J_4PG-6GOTDA_ZMJ7Qgw2R-rXxmN337XD21bCAMUVQQG8Nu098dVqg';
+export const BRAND_LOGO_URL = '/icon.svg';
 
-export const HERO_IMAGE_URL =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAsyOoODgMy9C5a7LCAkmXU64MOZNVtF-xrUDdaJokMPTVuB5t9sNF6ciJUUpkYNQcuqpAZEkigSHatUapbCC_gKXy6BGSgW-ieDFvM24kSM_HtOsiSBeySCr6kbWnM1teAfAhj0OPEiuHNJRmTx1DdU_ZmX1U_KPjpTcLwnq2KqeRpn2yzHGmtpsqtBplyHTn1AFv20_wI2WAj33FNgco1pEIqTxK95opo4RmZ-XO0kURQGVyopf2Q5rtkNj_iEOLHNQ';
+export const HERO_IMAGE_URL = '/images/hero-collection.jpg';
 
-const IMG_CLOUD_BLANKET =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDiV3isPeT_3O_hxef0lpDiGtSXtBmw8NMvFBPjjsP0TtVjbVOWKzu2cpNyTT5K2OjegKplWhNUYKMXuAK8bF_HolYPbm3d9abiKe2qLHd_qO_iIqrISMUS7o48_JZI9KHCY6Cl6U-fAc5JeoL3LfOeaSgzMWwZuWOcxTEoAegd_avnk1va6CvoRk4kVXLXKYicXl7-ZbWcmHJf4VlkaHm666OljiNAgFk7NC0prvKsS_9YhS45Z_N_Vj4M2Ow';
+const IMG_CLOUD_BLANKET = '/images/cloud-knit-blanket.jpg';
+const IMG_HONEYCOMB_MITTENS = '/images/honeycomb-mittens.jpg';
+const IMG_QUILTED_BAG = '/images/oat-quilted-tote.jpg';
+const IMG_MUSLIN_SWADDLE = '/images/starlight-swaddle.jpg';
+const IMG_WAFFLE_BLANKET = '/images/waffle-blanket.jpg';
+const IMG_STROLLER_CADDY = '/images/stroller-caddy.jpg';
 
-const IMG_HONEYCOMB_MITTENS =
-  'https://lh3.googleusercontent.com/aida/ALJJyrDikr3BFy4UlfeTfwHzUCueQoTgv5u25JRjEHJw93WmeNsuWCjmn1jLnGB5Z7bzvbuLH3Dyl3US_QbcuGee1T4Ohv6IBtI3RHtXfvEH29iOJbIVwsN54UmcOFreEs_cTCKiA_Ht5fY_8y4AiRsR5ppGAOMBE461-kJDcnZ7oJh7rCna0doN7hEwfsuxRc0kKn2gxPo9H6fKMMJ-fEGSZ445G_W1OHcypRy1DPln0TNY6uPwKNlRdCe5Ddbnv1aeeTw';
+export const BUILTIN_GALLERY_CHOICES: Array<{ label: string; url: string }> = [
+  { label: 'Hero Flatlay', url: HERO_IMAGE_URL },
+  { label: 'Cloud Knit Blanket', url: IMG_CLOUD_BLANKET },
+  { label: 'Honeycomb Mittens', url: IMG_HONEYCOMB_MITTENS },
+  { label: 'Oat Quilted Tote', url: IMG_QUILTED_BAG },
+  { label: 'Starlight Swaddle', url: IMG_MUSLIN_SWADDLE },
+  { label: 'Waffle Blanket', url: IMG_WAFFLE_BLANKET },
+  { label: 'Stroller Caddy', url: IMG_STROLLER_CADDY },
+];
 
-const IMG_QUILTED_BAG =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBUmx-6-BPgYIVTGQrzwwHkmkYiyxoQ7qO_KQclY6FjGxRMxWanqgwzBYoL_Wq9XT2ukURZ-DBlU-MGbQXAYfMtCv_p8SIiizZyRRpzSoh3afwmr--NDE54HdhN7g7Hy1dy1c3C1RGjGwPxF7ZkEW2d5a06qGVevDTmAYyYxZ-CMn4iZl3TB6NsdDyclBwFU2omPoDkpscGlgxCfz1Hyb7T1m05VC8wIDKjZUpknkmx3p8t57ERWzjY5MmW';
+export const DEFAULT_STORE_SETTINGS: StoreSettings = {
+  currencySymbol: '$',
+  currencyCode: 'USD',
+  announcementText: 'Free shipping on baby essentials over $50',
+  freeShippingThreshold: 50,
+  flatShippingFee: 6,
+  heroBadge: 'Newborn Collection',
+  heroTitle: 'Gentle Beginnings for Little Ones',
+  heroSubtitle:
+    'Breathable organic cotton blankets, no-scratch mittens, and quilted bags made for everyday comfort.',
+  heroImageUrl: HERO_IMAGE_URL,
+  contactEmail: 'hello@gibblesbaby.com',
+};
 
-const IMG_MUSLIN_SWADDLE =
-  'https://lh3.googleusercontent.com/aida/ALJJyrBoqzuXZZjRVbqlAFBZ8bHoOuFV1OTP3pTFghOu446lL-T_GxCarUmqkEYDvHTXJNcYh0_AWUW6bP4RCeu2Xg5YxW99ft7b9ODwHFqOGy_WmrwDODqowJd9a78HKu49VfsZpdy74sb2qYwT3bhRDC2mcMiGRISzRKUPSEJu4JdG3rzCNYiG0KsbwnhluSpA4C9XBc0fOULKCR9EYMoqnOO1eifWRk3c3n7kNxpRRWvabRxP6Vz6xPe_n_XXui1K';
-
-const IMG_WAFFLE_BLANKET =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAhkpalb9rwLrUPytW4eTqS3_lry2913p1EMnrSBBPndAEeKf745ZF_chChEb-es5y3nSAjJwm3AWZyAkIETskBT4zSthvQAcL6AAD9pUFr7O3GmW8rAQvpf7MKsSZUc-o-M_ftYAEkB9fHx4nd9ks9ayQuiiEjNwH0WZA58hvV2c_Nx16R10Zh1HliDXYnOSgUZM5exfJr8oeStE4ROYeFJlTgc4hTtpa6VM4Tgk9fRTYFBFv9RbeU0MytxvM';
-
-const IMG_STROLLER_CADDY =
-  'https://lh3.googleusercontent.com/aida/ALJJyrAOMq83sOsef1wluKp5WzD4h6yfUTGv2Q7qhnC_vHg-eeIrZcVvSkELOUFW9d9zfwsQ6tI6FTSr3aoa-OZI-ENli-GAs24sva9TASYWvX0BbcomhdeHaW7yTcjkUtcukoBRCCZDZedgZSS5N_RAk-5MgC6cvtMID23yv154XzuniOTZ3Cqr1eSeHMjjTg72J-QuDAaosRaqs-zhZvwzz3UsN1XBwG8r5bMEzuiiDMtdNy5w4LPNSGmPUs6DaKtM';
+export function formatMoney(amount: number, settings: StoreSettings): string {
+  const safe = Number.isFinite(amount) ? amount : 0;
+  if (settings.currencyCode === 'INR') {
+    const formatted = Number.isInteger(safe)
+      ? safe.toLocaleString('en-IN')
+      : safe.toLocaleString('en-IN', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+    return `${settings.currencySymbol}${formatted}`;
+  }
+  return `${settings.currencySymbol}${safe.toFixed(2)}`;
+}
 
 export const PRODUCTS: Product[] = [
   {
     id: 'cloud-knit-blanket',
     order: 1,
+    active: true,
     name: 'Cloud Knit Blanket',
     subtitle: '100% Organic Cotton',
     category: 'Blankets',
@@ -59,6 +85,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'honeycomb-mittens',
     order: 2,
+    active: true,
     name: 'Honeycomb Mittens',
     subtitle: '0–6 Months • Pair of 2',
     category: 'Mittens',
@@ -89,6 +116,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'oat-quilted-tote',
     order: 3,
+    active: true,
     name: 'Oat Quilted Tote',
     subtitle: 'Stroller-Ready Bag',
     category: 'Bags',
@@ -120,6 +148,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'starlight-swaddle',
     order: 4,
+    active: true,
     name: 'Starlight Swaddle',
     subtitle: 'Breathable Muslin',
     category: 'Swaddles',
@@ -150,6 +179,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'waffle-blanket',
     order: 5,
+    active: true,
     name: 'Waffle Blanket',
     subtitle: 'Lightweight Knit',
     category: 'Blankets',
@@ -161,8 +191,7 @@ export const PRODUCTS: Product[] = [
       'Textured honeycomb waffle blanket crafted from organic cotton for airy warmth during tummy time and nursery snuggles.',
     materialsAndSafety:
       '100% GOTS-certified organic cotton waffle weave, OEKO-TEX Standard 100 certified.',
-    careInstructions:
-      'Machine wash cold gentle cycle. Tumble dry low.',
+    careInstructions: 'Machine wash cold gentle cycle. Tumble dry low.',
     image: IMG_WAFFLE_BLANKET,
     imageAlt: 'Waffle Weave Blanket in oatmeal',
     gallery: [
@@ -179,6 +208,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'stroller-caddy',
     order: 6,
+    active: true,
     name: 'Stroller Caddy',
     subtitle: 'Bottle Pockets',
     category: 'Bags',
@@ -190,8 +220,7 @@ export const PRODUCTS: Product[] = [
       'Structured everyday stroller organizer featuring dual insulated bottle holders, magnetic wipe flap, and detachable wrist strap.',
     materialsAndSafety:
       'Heavyweight water-resistant cotton-canvas exterior with vegan leather trim and PVC-free thermal lining.',
-    careInstructions:
-      'Wipe clean with a damp cloth and mild soap; air dry.',
+    careInstructions: 'Wipe clean with a damp cloth and mild soap; air dry.',
     image: IMG_STROLLER_CADDY,
     imageAlt: 'Sand Stroller Caddy bag',
     gallery: [
@@ -200,9 +229,7 @@ export const PRODUCTS: Product[] = [
       { src: HERO_IMAGE_URL, alt: 'Everyday travel essentials' },
     ],
     colors: ['Sand', 'Warm Oat'],
-    sizes: [
-      { id: 'universal', label: 'Universal Stroller Fit', price: 42 },
-    ],
+    sizes: [{ id: 'universal', label: 'Universal Stroller Fit', price: 42 }],
   },
 ];
 
@@ -219,8 +246,8 @@ export const CATEGORY_CARDS: Array<{
     category: 'Blankets',
     titleDesktop: 'Blankets',
     titleMobile: 'Blankets',
-    subtitleDesktop: '12 organic knit & muslin styles',
-    subtitleMobile: '12 styles',
+    subtitleDesktop: 'Organic knit & muslin styles',
+    subtitleMobile: 'Cozy wraps',
     image: IMG_CLOUD_BLANKET,
     alt: 'Baby blankets',
   },
@@ -228,8 +255,8 @@ export const CATEGORY_CARDS: Array<{
     category: 'Mittens',
     titleDesktop: 'Mittens',
     titleMobile: 'Mittens',
-    subtitleDesktop: '8 soft no-scratch pairs',
-    subtitleMobile: '8 styles',
+    subtitleDesktop: 'Soft no-scratch pairs',
+    subtitleMobile: 'Gentle pairs',
     image: IMG_HONEYCOMB_MITTENS,
     alt: 'Baby mittens',
   },
@@ -237,8 +264,8 @@ export const CATEGORY_CARDS: Array<{
     category: 'Bags',
     titleDesktop: 'Nursery Bags',
     titleMobile: 'Bags',
-    subtitleDesktop: '6 quilted totes & caddies',
-    subtitleMobile: '6 styles',
+    subtitleDesktop: 'Quilted totes & caddies',
+    subtitleMobile: 'Totes & bags',
     image: IMG_QUILTED_BAG,
     alt: 'Nursery bags',
   },

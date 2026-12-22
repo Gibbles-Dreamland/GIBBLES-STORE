@@ -1,8 +1,10 @@
-import { Product, ProductCategory, RouteView } from '../types';
+import { formatMoney } from '../data/products';
+import { Product, ProductCategory, RouteView, StoreSettings } from '../types';
 import { ProductImage } from '../components/ProductImage';
 
 interface SavedItemsPageProps {
   savedProducts: Product[];
+  storeSettings: StoreSettings;
   onRemoveSaved: (productId: string) => void;
   onAddToBag: (product: Product) => void;
   onMoveAllToBag: () => void;
@@ -12,6 +14,7 @@ interface SavedItemsPageProps {
 
 export function SavedItemsPage({
   savedProducts,
+  storeSettings,
   onRemoveSaved,
   onAddToBag,
   onMoveAllToBag,
@@ -114,7 +117,7 @@ export function SavedItemsPage({
 
                   <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
                     <span className="font-label text-label-lg text-light-on-surface tabular-nums">
-                      ${product.price.toFixed(2)}
+                      {formatMoney(product.price, storeSettings)}
                     </span>
                     <button
                       type="button"

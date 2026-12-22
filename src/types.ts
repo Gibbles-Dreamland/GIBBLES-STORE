@@ -1,5 +1,10 @@
 export type ProductCategory = 'Blankets' | 'Mittens' | 'Bags' | 'Swaddles';
 
+export type ProductBadge = 'Bestseller' | 'New' | 'Sale' | 'Limited';
+
+export type CurrencyCode = 'USD' | 'INR' | 'EUR' | 'GBP';
+export type CurrencySymbol = '$' | '₹' | '€' | '£';
+
 export type RouteView =
   | 'home'
   | 'catalog'
@@ -30,12 +35,13 @@ export interface ProductGalleryImage {
 export interface Product {
   id: string;
   order: number;
+  active?: boolean;
   name: string;
   subtitle: string;
   category: ProductCategory;
   price: number;
   organic: boolean;
-  badge?: 'Bestseller' | 'New';
+  badge?: ProductBadge;
   isBestseller?: boolean;
   rating: number;
   reviewCount: number;
@@ -47,6 +53,19 @@ export interface Product {
   gallery: ProductGalleryImage[];
   colors: string[];
   sizes: ProductSizeOption[];
+}
+
+export interface StoreSettings {
+  currencySymbol: CurrencySymbol;
+  currencyCode: CurrencyCode;
+  announcementText: string;
+  freeShippingThreshold: number;
+  flatShippingFee: number;
+  heroBadge: string;
+  heroTitle: string;
+  heroSubtitle: string;
+  heroImageUrl: string;
+  contactEmail: string;
 }
 
 export interface BagItem {
