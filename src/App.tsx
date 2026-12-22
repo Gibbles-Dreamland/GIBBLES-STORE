@@ -5,6 +5,7 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { useFirebaseAuth } from './context/FirebaseContext';
 import {
+  DEFAULT_STORE_POLICIES,
   DEFAULT_STORE_SETTINGS,
   INITIAL_BAG_ITEMS,
   INITIAL_SAVED_IDS,
@@ -24,6 +25,7 @@ import {
   ensureAndLoadUserProfile,
   loadActiveProductsFromDb,
   loadOrSeedBagInDb,
+  loadStorePoliciesFromDb,
   loadStoreSettingsFromDb,
   removeBagItemInDb,
   saveUserSavedIdsInDb,
@@ -33,10 +35,12 @@ import {
 import {
   BagItem,
   OrderConfirmation,
+  PolicySectionId,
   Product,
   ProductCategory,
   RouteView,
   ShippingAddress,
+  StorePolicies,
   StoreSettings,
 } from './types';
 
@@ -62,6 +66,10 @@ export default function App() {
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(
     DEFAULT_STORE_SETTINGS
   );
+  const [storePolicies, setStorePolicies] = useState<StorePolicies>(
+    DEFAULT_STORE_POLICIES
+  );
+  const [policySection, setPolicySection] = useState<PolicySectionId | null>(null);
   const [selectedProductId, setSelectedProductId] = useState<string>(PRODUCTS[0].id);
   const [searchQuery, setSearchQuery] = useState<string>('');
 
@@ -107,9 +115,10 @@ export default function App() {
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const [liveProducts, liveSettings] = await Promise.all([
+      const [liveProducts, liveSettings, livePolicies] = await Promise.all([
         loadActiveProductsFromDb(),
         loadStoreSettingsFromDb(),
+        loadStorePoliciesFromDb(),
       ]);
       if (cancelled) return;
       if (liveProducts.length > 0) {
@@ -117,6 +126,9 @@ export default function App() {
       }
       if (liveSettings) {
         setStoreSettings(liveSettings);
+      }
+      if (livePolicies) {
+        setStorePolicies(livePolicies);
       }
     })();
     return () => {
@@ -442,6 +454,19 @@ export default function App() {
     }
   }, [navigate, route]);
 
+  const handleProductsChanged = useCallback((nextProducts: Product[]) => {
+    setProducts(nextProducts.length > 0 ? nextProducts : PRODUCTS);
+  }, []);
+
+  const handleOpenPolicy = useCallback(
+    (section: PolicySectionId) => {
+      setPolicySection(section);
+      setPreviousRoute(route);
+      setRoute('about');
+    },
+    [route]
+  );
+
   const bagCount = bagItems.reduce((sum, item) => sum + item.quantity, 0);
   const selectedProduct =
     products.find((p) => p.id === selectedProductId) || products[0] || PRODUCTS[0];
@@ -529,19 +554,34 @@ export default function App() {
           <OrdersPage
             shippingAddress={shippingAddress}
             storeSettings={storeSettings}
-            onProductsChanged={(nextProducts) =>
-              setProducts(nextProducts.length > 0 ? nextProducts : PRODUCTS)
-            }
+            storePolicies={storePolicies}
+            onProductsChanged={handleProductsChanged}
             onSettingsChanged={setStoreSettings}
+            onPoliciesChanged={setStorePolicies}
             onNavigate={navigate}
             onNotify={showToast}
           />
         )}
 
-        {route === 'about' && <AboutShippingPage onNavigate={navigate} />}
+        {route === 'about' && (
+          <AboutShippingPage
+            storeSettings={storeSettings}
+            storePolicies={storePolicies}
+            initialPolicySection={policySection}
+            onNavigate={navigate}
+          />
+        )}
       </main>
 
-      <Footer onNavigate={(nextRoute) => navigate(nextRoute)} />
+      <Footer
+        storeSettings={storeSettings}
+        storePolicies={storePolicies}
+        onNavigate={(nextRoute) => {
+          setPolicySection(null);
+          navigate(nextRoute);
+        }}
+        onOpenPolicy={handleOpenPolicy}
+      />
 
       <MobileBottomNav
         currentRoute={route}

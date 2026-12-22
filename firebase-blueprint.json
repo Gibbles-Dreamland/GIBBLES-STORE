@@ -463,6 +463,203 @@
         "contactEmail",
         "updatedAt"
       ]
+    },
+    "StorePolicies": {
+      "title": "StorePolicies",
+      "description": "Public storefront About story, contact/addresses, policy summary cards, and full legal policies & disclaimers managed by the verified store owner.",
+      "type": "object",
+      "properties": {
+        "brandLegalName": {
+          "type": "string",
+          "description": "Legal or trading business name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "aboutStory": {
+          "type": "string",
+          "description": "Full About Us / Our Story narrative.",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "shippingCardTitle": {
+          "type": "string",
+          "description": "Short heading for the shipping highlight card.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "shippingCardText": {
+          "type": "string",
+          "description": "Summary text for the shipping highlight card.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "returnsCardTitle": {
+          "type": "string",
+          "description": "Short heading for the returns highlight card.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "returnsCardText": {
+          "type": "string",
+          "description": "Summary text for the returns highlight card.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "careCardTitle": {
+          "type": "string",
+          "description": "Short heading for the Parent Care Team card.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "careCardText": {
+          "type": "string",
+          "description": "Summary text for the Parent Care Team card.",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "supportPhone": {
+          "type": "string",
+          "description": "Optional customer support phone or WhatsApp number.",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "supportHours": {
+          "type": "string",
+          "description": "Customer support working hours.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "businessAddress": {
+          "type": "string",
+          "description": "Registered business or office address.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "returnAddress": {
+          "type": "string",
+          "description": "Warehouse or return parcel mailing address.",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "taxOrRegistrationId": {
+          "type": "string",
+          "description": "Optional GSTIN or business registration number.",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "shippingPolicy": {
+          "type": "string",
+          "description": "Detailed shipping and delivery policy text.",
+          "minLength": 0,
+          "maxLength": 3000
+        },
+        "returnRefundPolicy": {
+          "type": "string",
+          "description": "Detailed returns, exchange, and refund policy text.",
+          "minLength": 0,
+          "maxLength": 3000
+        },
+        "privacyPolicy": {
+          "type": "string",
+          "description": "Detailed privacy policy text.",
+          "minLength": 0,
+          "maxLength": 3000
+        },
+        "termsConditions": {
+          "type": "string",
+          "description": "Detailed terms and conditions text.",
+          "minLength": 0,
+          "maxLength": 3000
+        },
+        "safetyDisclaimer": {
+          "type": "string",
+          "description": "Baby product safety, care, and color variation disclaimer.",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "footerTagline": {
+          "type": "string",
+          "description": "Short tagline shown beneath the brand name in the footer.",
+          "minLength": 0,
+          "maxLength": 160
+        },
+        "footerShopHeading": {
+          "type": "string",
+          "description": "Heading for the Shop links column in the footer.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "footerPoliciesHeading": {
+          "type": "string",
+          "description": "Heading for the Policies links column in the footer.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "footerTrustText": {
+          "type": "string",
+          "description": "Short trust line on the bottom right of the footer.",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "grievanceOfficerName": {
+          "type": "string",
+          "description": "Designated Grievance Officer name (e.g. for Consumer Protection E-Commerce compliance).",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "grievanceOfficerContact": {
+          "type": "string",
+          "description": "Grievance Officer email, phone, or designation.",
+          "minLength": 0,
+          "maxLength": 200
+        },
+        "countryOfOrigin": {
+          "type": "string",
+          "description": "General country of origin label displayed for products (e.g., India).",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "grievancePolicy": {
+          "type": "string",
+          "description": "Grievance redressal and dispute resolution notice.",
+          "minLength": 0,
+          "maxLength": 2000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last policies update."
+        }
+      },
+      "required": [
+        "brandLegalName",
+        "aboutStory",
+        "shippingCardTitle",
+        "shippingCardText",
+        "returnsCardTitle",
+        "returnsCardText",
+        "careCardTitle",
+        "careCardText",
+        "supportPhone",
+        "supportHours",
+        "businessAddress",
+        "returnAddress",
+        "taxOrRegistrationId",
+        "shippingPolicy",
+        "returnRefundPolicy",
+        "privacyPolicy",
+        "termsConditions",
+        "safetyDisclaimer",
+        "footerTagline",
+        "footerShopHeading",
+        "footerPoliciesHeading",
+        "footerTrustText",
+        "grievanceOfficerName",
+        "grievanceOfficerContact",
+        "countryOfOrigin",
+        "grievancePolicy",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -494,7 +691,7 @@
       "schema": {
         "$ref": "#/entities/StoreSettings"
       },
-      "description": "Public storefront settings document (settings/store); writable only by store admin."
+      "description": "Public storefront settings documents (settings/store and settings/policies); writable only by store admin."
     }
   }
 }

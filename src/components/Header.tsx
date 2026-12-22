@@ -31,7 +31,8 @@ export function Header({
   contactEmail,
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, authBusy, signInWithGoogle } = useFirebaseAuth();
+  const { user, isAdmin, authBusy, authError, clearAuthError, signInWithGoogle } =
+    useFirebaseAuth();
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -234,9 +235,9 @@ export function Header({
                   }`}
                 >
                   <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
-                    receipt_long
+                    {isAdmin ? 'edit_note' : 'receipt_long'}
                   </span>
-                  <span>Orders</span>
+                  <span>{isAdmin ? 'Edit Products' : 'Orders'}</span>
                 </button>
               ) : (
                 <button
@@ -442,6 +443,27 @@ export function Header({
         </div>
       </header>
 
+      {authError && currentRoute !== 'orders' && (
+        <div
+          role="alert"
+          className="bg-light-error-container text-light-on-error-container border-b border-light-error/30 px-page-margin md:px-gutter-xl py-gutter-sm"
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+            <p className="font-body text-body-md">{authError}</p>
+            <button
+              type="button"
+              onClick={clearAuthError}
+              aria-label="Dismiss sign-in message"
+              className="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-full hover:bg-light-on-error-container/10 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                close
+              </span>
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div
@@ -492,7 +514,14 @@ export function Header({
                       { label: 'Nursery Bags', route: 'catalog', category: 'Bags' },
                       { label: 'Muslin Swaddles', route: 'catalog', category: 'Swaddles' },
                       { label: 'Saved Items', route: 'saved' },
-                      { label: user ? 'My Orders & Account' : 'Sign In & Orders', route: 'orders' },
+                      {
+                        label: isAdmin
+                          ? 'Edit Products & Orders'
+                          : user
+                            ? 'My Orders & Account'
+                            : 'Sign In & Orders',
+                        route: 'orders',
+                      },
                       { label: 'About & Shipping', route: 'about' },
                     ] as Array<{
                       label: string;

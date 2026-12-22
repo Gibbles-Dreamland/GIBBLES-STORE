@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   BUILTIN_GALLERY_CHOICES,
   formatMoney,
@@ -18,14 +18,18 @@ import {
   Product,
   ProductBadge,
   ProductCategory,
+  StorePolicies,
   StoreSettings,
 } from '../types';
+import { PoliciesEditor } from './PoliciesEditor';
 import { ProductImage } from './ProductImage';
 
 interface ProductManagerProps {
   storeSettings: StoreSettings;
+  storePolicies: StorePolicies;
   onProductsChanged: (products: Product[]) => void;
   onSettingsChanged: (settings: StoreSettings) => void;
+  onPoliciesChanged: (policies: StorePolicies) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -82,11 +86,13 @@ function createEmptyProduct(nextOrder: number): Product {
 
 export function ProductManager({
   storeSettings,
+  storePolicies,
   onProductsChanged,
   onSettingsChanged,
+  onPoliciesChanged,
   onNotify,
 }: ProductManagerProps) {
-  const [section, setSection] = useState<'products' | 'settings'>('products');
+  const [section, setSection] = useState<'products' | 'settings' | 'policies'>('products');
   const [dbProducts, setDbProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -107,34 +113,69 @@ export function ProductManager({
   const [draftSettings, setDraftSettings] = useState<StoreSettings>(storeSettings);
   const [savingSettings, setSavingSettings] = useState(false);
 
+  const onProductsChangedRef = useRef(onProductsChanged);
+  onProductsChangedRef.current = onProductsChanged;
+  const [loadError, setLoadError] = useState<string | null>(null);
+
   useEffect(() => {
     setDraftSettings(storeSettings);
   }, [storeSettings]);
 
   const refreshProducts = useCallback(async () => {
     setLoading(true);
+    setLoadError(null);
     try {
       const items = await loadAllProductsForAdminFromDb();
       setDbProducts(items);
       if (items.length > 0) {
-        onProductsChanged(items.filter((p) => p.active !== false));
+        onProductsChangedRef.current(items.filter((p) => p.active !== false));
       }
+    } catch (err) {
+      console.error('Failed to load catalog products:', err);
+      setLoadError('Could not load products right now. Please tap Refresh to try again.');
     } finally {
       setLoading(false);
     }
-  }, [onProductsChanged]);
+  }, []);
 
   useEffect(() => {
-    void refreshProducts();
-  }, [refreshProducts]);
+    let active = true;
+    setLoading(true);
+    setLoadError(null);
+    void (async () => {
+      try {
+        const items = await loadAllProductsForAdminFromDb();
+        if (!active) return;
+        setDbProducts(items);
+        if (items.length > 0) {
+          onProductsChangedRef.current(items.filter((p) => p.active !== false));
+        }
+      } catch (err) {
+        console.error('Failed to load catalog products:', err);
+        if (!active) return;
+        setLoadError('Could not load products right now. Please tap Refresh to try again.');
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleLoadStarters = async () => {
     setSeeding(true);
+    setLoadError(null);
     try {
       const saved = await seedStarterProductsInDb(STARTER_PRODUCTS);
       setDbProducts(saved);
-      onProductsChanged(saved.filter((p) => p.active !== false));
+      onProductsChangedRef.current(saved.filter((p) => p.active !== false));
       onNotify('All 6 starter products loaded! You can now edit anything.');
+    } catch (err) {
+      console.error('Failed to load starter products:', err);
+      setLoadError('Could not load starter products. Please make sure you are signed in with mygibbles@gmail.com.');
     } finally {
       setSeeding(false);
     }
@@ -298,6 +339,9 @@ export function ProductManager({
       const saved = await saveStoreSettingsInDb(draftSettings);
       onSettingsChanged(saved);
       onNotify('Store settings saved and live on Gibbles!');
+    } catch (err) {
+      console.error('Failed to save store settings:', err);
+      onNotify('Could not save store settings. Please try again.');
     } finally {
       setSavingSettings(false);
     }
@@ -918,6 +962,17 @@ export function ProductManager({
           >
             Currency, Banner &amp; Hero
           </button>
+          <button
+            type="button"
+            onClick={() => setSection('policies')}
+            className={`rounded-full px-gutter-lg py-gutter-xs font-label text-label-md cursor-pointer transition-colors ${
+              section === 'policies'
+                ? 'bg-light-primary text-light-on-primary'
+                : 'text-light-on-surface hover:bg-light-surface-container'
+            }`}
+          >
+            About &amp; Policies
+          </button>
         </div>
 
         {section === 'products' && (
@@ -934,7 +989,29 @@ export function ProductManager({
         )}
       </div>
 
-      {section === 'settings' ? (
+      {loadError && (
+        <div
+          role="alert"
+          className="rounded-lg bg-light-error-container text-light-on-error-container border border-light-error/30 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm"
+        >
+          <p className="font-body text-body-md">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => void refreshProducts()}
+            className="rounded-full bg-light-surface-container-lowest border border-light-error/40 px-gutter-md py-gutter-xs font-label text-label-md text-light-on-error-container cursor-pointer"
+          >
+            Try Again
+          </button>
+        </div>
+      )}
+
+      {section === 'policies' ? (
+        <PoliciesEditor
+          storePolicies={storePolicies}
+          onPoliciesChanged={onPoliciesChanged}
+          onNotify={onNotify}
+        />
+      ) : section === 'settings' ? (
         <section className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
           <div>
             <h2 className="font-headline text-headline-md text-light-on-surface">

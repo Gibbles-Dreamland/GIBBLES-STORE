@@ -1,4 +1,4 @@
-import { BagItem, Product, ShippingAddress, StoreSettings } from '../types';
+import { BagItem, Product, ShippingAddress, StorePolicies, StoreSettings } from '../types';
 
 export const BRAND_LOGO_URL = '/icon.svg';
 
@@ -33,6 +33,46 @@ export const DEFAULT_STORE_SETTINGS: StoreSettings = {
     'Breathable organic cotton blankets, no-scratch mittens, and quilted bags made for everyday comfort.',
   heroImageUrl: HERO_IMAGE_URL,
   contactEmail: 'hello@gibblesbaby.com',
+};
+
+export const DEFAULT_STORE_POLICIES: StorePolicies = {
+  brandLegalName: 'Gibbles Baby Boutique',
+  aboutStory:
+    'Gibbles was founded for parents seeking soft, dependable baby essentials crafted for delicate newborn skin. From breathable organic cotton blankets and gentle no-scratch mittens to thoughtfully organized nursery bags, every piece is designed for everyday comfort, durability, and gifting.',
+  shippingCardTitle: 'Reliable Doorstep Delivery',
+  shippingCardText:
+    'Orders are carefully packed and dispatched within 1–2 business days with tracking sent once shipped.',
+  returnsCardTitle: 'Easy Returns & Exchanges',
+  returnsCardText:
+    'Need a different size or received a damaged item? Contact our team for hassle-free returns or exchanges on unused, unwashed items with original tags.',
+  careCardTitle: 'Parent Care Team',
+  careCardText:
+    'Questions about sizing, gift orders, fabric care, or delivery updates? Our team is happy to help by email or message.',
+  supportPhone: '',
+  supportHours: 'Monday to Saturday, 10:00 AM – 6:00 PM',
+  businessAddress: '',
+  returnAddress: '',
+  taxOrRegistrationId: '',
+  shippingPolicy:
+    'Order Processing: All confirmed orders are processed and packed within 1–2 business days (excluding Sundays and public holidays).\n\nDelivery Timeframes: Standard delivery typically arrives within 3–7 business days depending on your city or PIN/postal code. Remote locations may require 2–3 additional days.\n\nShipping Charges: Free shipping eligibility and flat-rate shipping fees are shown automatically at checkout based on your order subtotal.\n\nTracking & Delays: Once your order leaves our warehouse, tracking details are shared using the contact details provided at checkout. Weather events, courier delays, or incorrect delivery addresses may occasionally extend transit times.\n\nDamaged Parcels: If a package arrives visibly tampered with or damaged, please record photos of the outer parcel and items and reach out to our Parent Care Team within 48 hours of delivery.',
+  returnRefundPolicy:
+    'Eligibility: Unused, unwashed items in their original packaging with tags intact are eligible for return or exchange within 7–30 days of delivery (as confirmed at purchase). For hygiene and newborn safety reasons, washed, worn, personalized, or final-sale items cannot be returned.\n\nHow to Request a Return: Email our Parent Care Team with your order number, item name, and reason for return (or clear photos if the item arrived damaged or incorrect). We will share return approval and drop-off instructions.\n\nReturn Parcel Address: Approved returns must be shipped to our official Return Address listed on this page only after receiving confirmation from our team.\n\nRefund Processing: Once the returned parcel is received and inspected (typically 2–3 business days after arrival), approved refunds are issued back to the original payment method within 5–7 business days. Original shipping fees are non-refundable unless the item was defective or sent in error.',
+  privacyPolicy:
+    'Information We Collect: When you sign in with Google, save favorites, or place an order, we collect only the details needed to operate your account and fulfill deliveries—such as your name, email address, delivery address, and order history.\n\nHow We Use Information: Your information is used strictly to process orders, provide customer support, save your shopping bag across devices, and improve our storefront experience.\n\nThird-Party Services: We rely on trusted cloud hosting and authentication providers to securely store orders and process logins. We never sell, rent, or trade your personal information to third-party advertisers.\n\nData Retention & Deletion: You may request access to, correction of, or deletion of your account data at any time by emailing our Parent Care Team.',
+  termsConditions:
+    'Acceptance of Terms: By browsing or placing an order on Gibbles, you agree to these Terms & Conditions and all posted store policies.\n\nProduct Information & Pricing: We make every effort to display accurate product details, sizes, colors, and prices. We reserve the right to correct typographical errors, update pricing, or discontinue products without prior notice.\n\nOrders & Cancellations: Order acceptance is subject to stock availability and verification. You may request cancellation before dispatch through your Account & Orders page or by contacting our Parent Care Team.\n\nIntellectual Property: All logos, product photography, text, and site designs displayed on Gibbles belong to Gibbles Baby Boutique and may not be copied or reused without written permission.\n\nLimitation of Liability: Our total liability for any order is limited to the purchase price paid for the affected product. For any disputes, please contact our Parent Care Team first so we can resolve the issue promptly and fairly.',
+  safetyDisclaimer:
+    'Safe Usage Notice: Baby blankets, muslin swaddles, and nursery accessories should always be used under adult supervision in accordance with safe sleep guidelines recommended by your pediatrician.\n\nFirst-Use Care: We recommend gently washing all fabric baby essentials before first use according to the care instructions on each product page.\n\nColor & Texture Variation: Natural cotton fibers and screen brightness settings may cause slight variations in shade or weave texture between product photos and the delivered item.\n\nNon-Medical Disclaimer: Product descriptions and material notes are provided for general shopping guidance only and do not constitute medical or pediatric advice.',
+  footerTagline:
+    'Gentle Beginnings for Little Ones. Soft, dependable baby essentials crafted for everyday comfort.',
+  footerShopHeading: 'Shop',
+  footerPoliciesHeading: 'Policies',
+  footerTrustText: 'Secure Checkout • Verified Storefront',
+  grievanceOfficerName: '',
+  grievanceOfficerContact: '',
+  countryOfOrigin: '',
+  grievancePolicy:
+    'Customer Grievance Redressal: If you have any concern regarding an order, delivery, product quality, refund, or privacy request, please contact our Parent Care Team or designated Grievance Officer listed on this page.\n\nResponse Timeline: We aim to acknowledge every written grievance within 48 hours and work toward a fair resolution within 30 days of receipt.\n\nOrder Information: Please include your Order Number, registered email address, and brief details (plus photos if applicable) so we can resolve your request quickly.',
 };
 
 export function formatMoney(amount: number, settings: StoreSettings): string {

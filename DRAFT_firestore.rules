@@ -312,6 +312,94 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidStorePolicies(data) {
+      return data.keys().hasAll([
+          'brandLegalName',
+          'aboutStory',
+          'shippingCardTitle',
+          'shippingCardText',
+          'returnsCardTitle',
+          'returnsCardText',
+          'careCardTitle',
+          'careCardText',
+          'supportPhone',
+          'supportHours',
+          'businessAddress',
+          'returnAddress',
+          'taxOrRegistrationId',
+          'shippingPolicy',
+          'returnRefundPolicy',
+          'privacyPolicy',
+          'termsConditions',
+          'safetyDisclaimer',
+          'footerTagline',
+          'footerShopHeading',
+          'footerPoliciesHeading',
+          'footerTrustText',
+          'grievanceOfficerName',
+          'grievanceOfficerContact',
+          'countryOfOrigin',
+          'grievancePolicy',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'brandLegalName',
+          'aboutStory',
+          'shippingCardTitle',
+          'shippingCardText',
+          'returnsCardTitle',
+          'returnsCardText',
+          'careCardTitle',
+          'careCardText',
+          'supportPhone',
+          'supportHours',
+          'businessAddress',
+          'returnAddress',
+          'taxOrRegistrationId',
+          'shippingPolicy',
+          'returnRefundPolicy',
+          'privacyPolicy',
+          'termsConditions',
+          'safetyDisclaimer',
+          'footerTagline',
+          'footerShopHeading',
+          'footerPoliciesHeading',
+          'footerTrustText',
+          'grievanceOfficerName',
+          'grievanceOfficerContact',
+          'countryOfOrigin',
+          'grievancePolicy',
+          'updatedAt'
+        ]) &&
+        data.brandLegalName is string && data.brandLegalName.size() >= 1 && data.brandLegalName.size() <= 120 &&
+        data.aboutStory is string && data.aboutStory.size() <= 2000 &&
+        data.shippingCardTitle is string && data.shippingCardTitle.size() >= 1 && data.shippingCardTitle.size() <= 100 &&
+        data.shippingCardText is string && data.shippingCardText.size() <= 500 &&
+        data.returnsCardTitle is string && data.returnsCardTitle.size() >= 1 && data.returnsCardTitle.size() <= 100 &&
+        data.returnsCardText is string && data.returnsCardText.size() <= 500 &&
+        data.careCardTitle is string && data.careCardTitle.size() >= 1 && data.careCardTitle.size() <= 100 &&
+        data.careCardText is string && data.careCardText.size() <= 500 &&
+        data.supportPhone is string && data.supportPhone.size() <= 40 &&
+        data.supportHours is string && data.supportHours.size() <= 120 &&
+        data.businessAddress is string && data.businessAddress.size() <= 400 &&
+        data.returnAddress is string && data.returnAddress.size() <= 400 &&
+        data.taxOrRegistrationId is string && data.taxOrRegistrationId.size() <= 80 &&
+        data.shippingPolicy is string && data.shippingPolicy.size() <= 3000 &&
+        data.returnRefundPolicy is string && data.returnRefundPolicy.size() <= 3000 &&
+        data.privacyPolicy is string && data.privacyPolicy.size() <= 3000 &&
+        data.termsConditions is string && data.termsConditions.size() <= 3000 &&
+        data.safetyDisclaimer is string && data.safetyDisclaimer.size() <= 2000 &&
+        data.footerTagline is string && data.footerTagline.size() <= 160 &&
+        data.footerShopHeading is string && data.footerShopHeading.size() >= 1 && data.footerShopHeading.size() <= 60 &&
+        data.footerPoliciesHeading is string && data.footerPoliciesHeading.size() >= 1 && data.footerPoliciesHeading.size() <= 60 &&
+        data.footerTrustText is string && data.footerTrustText.size() <= 120 &&
+        data.grievanceOfficerName is string && data.grievanceOfficerName.size() <= 120 &&
+        data.grievanceOfficerContact is string && data.grievanceOfficerContact.size() <= 200 &&
+        data.countryOfOrigin is string && data.countryOfOrigin.size() <= 80 &&
+        data.grievancePolicy is string && data.grievancePolicy.size() <= 2000 &&
+        data.updatedAt is timestamp;
+    }
+
     // --- Collection Rules ---
 
     // Private customer profiles (contains PII)
@@ -463,33 +551,72 @@ service cloud.firestore {
       allow delete: if isValidId(productId) && isAdmin();
     }
 
-    // Public storefront settings (admin-only writes)
+    // Public storefront settings & policies (admin-only writes)
     match /settings/{settingId} {
-      allow get: if settingId == 'store';
+      allow get: if settingId == 'store' || settingId == 'policies';
       allow list: if false;
 
-      allow create: if settingId == 'store' &&
-        isAdmin() &&
-        isValidStoreSettings(incoming()) &&
-        incoming().updatedAt == request.time;
-
-      allow update: if settingId == 'store' &&
-        isAdmin() &&
-        isValidStoreSettings(incoming()) &&
+      allow create: if isAdmin() &&
         incoming().updatedAt == request.time &&
-        incoming().diff(existing()).affectedKeys().hasOnly([
-          'currencySymbol',
-          'currencyCode',
-          'announcementText',
-          'freeShippingThreshold',
-          'flatShippingFee',
-          'heroBadge',
-          'heroTitle',
-          'heroSubtitle',
-          'heroImageUrl',
-          'contactEmail',
-          'updatedAt'
-        ]);
+        (
+          (settingId == 'store' && isValidStoreSettings(incoming())) ||
+          (settingId == 'policies' && isValidStorePolicies(incoming()))
+        );
+
+      allow update: if isAdmin() &&
+        incoming().updatedAt == request.time &&
+        (
+          (
+            settingId == 'store' &&
+            isValidStoreSettings(incoming()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'currencySymbol',
+              'currencyCode',
+              'announcementText',
+              'freeShippingThreshold',
+              'flatShippingFee',
+              'heroBadge',
+              'heroTitle',
+              'heroSubtitle',
+              'heroImageUrl',
+              'contactEmail',
+              'updatedAt'
+            ])
+          ) ||
+          (
+            settingId == 'policies' &&
+            isValidStorePolicies(incoming()) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'brandLegalName',
+              'aboutStory',
+              'shippingCardTitle',
+              'shippingCardText',
+              'returnsCardTitle',
+              'returnsCardText',
+              'careCardTitle',
+              'careCardText',
+              'supportPhone',
+              'supportHours',
+              'businessAddress',
+              'returnAddress',
+              'taxOrRegistrationId',
+              'shippingPolicy',
+              'returnRefundPolicy',
+              'privacyPolicy',
+              'termsConditions',
+              'safetyDisclaimer',
+              'footerTagline',
+              'footerShopHeading',
+              'footerPoliciesHeading',
+              'footerTrustText',
+              'grievanceOfficerName',
+              'grievanceOfficerContact',
+              'countryOfOrigin',
+              'grievancePolicy',
+              'updatedAt'
+            ])
+          )
+        );
 
       allow delete: if false;
     }

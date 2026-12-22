@@ -68,6 +68,43 @@ export interface StoreSettings {
   contactEmail: string;
 }
 
+export type PolicySectionId =
+  | 'shipping'
+  | 'returns'
+  | 'privacy'
+  | 'terms'
+  | 'safety'
+  | 'grievance';
+
+export interface StorePolicies {
+  brandLegalName: string;
+  aboutStory: string;
+  shippingCardTitle: string;
+  shippingCardText: string;
+  returnsCardTitle: string;
+  returnsCardText: string;
+  careCardTitle: string;
+  careCardText: string;
+  supportPhone: string;
+  supportHours: string;
+  businessAddress: string;
+  returnAddress: string;
+  taxOrRegistrationId: string;
+  shippingPolicy: string;
+  returnRefundPolicy: string;
+  privacyPolicy: string;
+  termsConditions: string;
+  safetyDisclaimer: string;
+  footerTagline: string;
+  footerShopHeading: string;
+  footerPoliciesHeading: string;
+  footerTrustText: string;
+  grievanceOfficerName: string;
+  grievanceOfficerContact: string;
+  countryOfOrigin: string;
+  grievancePolicy: string;
+}
+
 export interface BagItem {
   key: string;
   productId: string;

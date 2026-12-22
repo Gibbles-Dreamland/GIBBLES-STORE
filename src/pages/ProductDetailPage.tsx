@@ -36,7 +36,9 @@ export function ProductDetailPage({
     setSelectedColor(product.colors[0]);
     setSelectedSizeId(product.sizes[0].id);
     setQuantity(1);
-  }, [product]);
+    // Reset only when navigating to a different product
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [product.id]);
 
   const activeSize =
     product.sizes.find((s) => s.id === selectedSizeId) || product.sizes[0];

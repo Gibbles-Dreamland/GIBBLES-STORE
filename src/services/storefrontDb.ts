@@ -14,7 +14,7 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
-import { DEFAULT_STORE_SETTINGS } from '../data/products';
+import { DEFAULT_STORE_POLICIES, DEFAULT_STORE_SETTINGS } from '../data/products';
 import {
   BLUEPRINT_LIMITS,
   db,
@@ -32,6 +32,7 @@ import {
   ProductBadge,
   ProductCategory,
   ShippingAddress,
+  StorePolicies,
   StoreSettings,
 } from '../types';
 
@@ -811,6 +812,205 @@ export async function saveStoreSettingsInDb(
     contactEmail: clampString(
       settings.contactEmail,
       BLUEPRINT_LIMITS.EMAIL_MAX
+    ),
+  };
+
+  try {
+    const snap = await getDoc(ref);
+    if (snap.exists()) {
+      await updateDoc(ref, {
+        ...clean,
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await setDoc(ref, {
+        ...clean,
+        updatedAt: serverTimestamp(),
+      });
+    }
+    return clean;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, path);
+  }
+}
+
+// --- Store Policies, About & Addresses ---
+
+export async function loadStorePoliciesFromDb(): Promise<StorePolicies | null> {
+  try {
+    const snap = await getDoc(doc(db, 'settings', 'policies'));
+    if (!snap.exists()) return null;
+    const d = snap.data();
+    return {
+      brandLegalName: String(d.brandLegalName || DEFAULT_STORE_POLICIES.brandLegalName),
+      aboutStory: String(d.aboutStory ?? DEFAULT_STORE_POLICIES.aboutStory),
+      shippingCardTitle: String(
+        d.shippingCardTitle || DEFAULT_STORE_POLICIES.shippingCardTitle
+      ),
+      shippingCardText: String(
+        d.shippingCardText ?? DEFAULT_STORE_POLICIES.shippingCardText
+      ),
+      returnsCardTitle: String(
+        d.returnsCardTitle || DEFAULT_STORE_POLICIES.returnsCardTitle
+      ),
+      returnsCardText: String(
+        d.returnsCardText ?? DEFAULT_STORE_POLICIES.returnsCardText
+      ),
+      careCardTitle: String(d.careCardTitle || DEFAULT_STORE_POLICIES.careCardTitle),
+      careCardText: String(d.careCardText ?? DEFAULT_STORE_POLICIES.careCardText),
+      supportPhone: String(d.supportPhone ?? ''),
+      supportHours: String(d.supportHours ?? DEFAULT_STORE_POLICIES.supportHours),
+      businessAddress: String(d.businessAddress ?? ''),
+      returnAddress: String(d.returnAddress ?? ''),
+      taxOrRegistrationId: String(d.taxOrRegistrationId ?? ''),
+      shippingPolicy: String(
+        d.shippingPolicy ?? DEFAULT_STORE_POLICIES.shippingPolicy
+      ),
+      returnRefundPolicy: String(
+        d.returnRefundPolicy ?? DEFAULT_STORE_POLICIES.returnRefundPolicy
+      ),
+      privacyPolicy: String(d.privacyPolicy ?? DEFAULT_STORE_POLICIES.privacyPolicy),
+      termsConditions: String(
+        d.termsConditions ?? DEFAULT_STORE_POLICIES.termsConditions
+      ),
+      safetyDisclaimer: String(
+        d.safetyDisclaimer ?? DEFAULT_STORE_POLICIES.safetyDisclaimer
+      ),
+      footerTagline: String(d.footerTagline ?? DEFAULT_STORE_POLICIES.footerTagline),
+      footerShopHeading: String(
+        d.footerShopHeading || DEFAULT_STORE_POLICIES.footerShopHeading
+      ),
+      footerPoliciesHeading: String(
+        d.footerPoliciesHeading || DEFAULT_STORE_POLICIES.footerPoliciesHeading
+      ),
+      footerTrustText: String(
+        d.footerTrustText ?? DEFAULT_STORE_POLICIES.footerTrustText
+      ),
+      grievanceOfficerName: String(d.grievanceOfficerName ?? ''),
+      grievanceOfficerContact: String(d.grievanceOfficerContact ?? ''),
+      countryOfOrigin: String(d.countryOfOrigin ?? ''),
+      grievancePolicy: String(
+        d.grievancePolicy ?? DEFAULT_STORE_POLICIES.grievancePolicy
+      ),
+    };
+  } catch (error) {
+    console.warn('Could not load store policies, using defaults:', error);
+    return null;
+  }
+}
+
+export async function saveStorePoliciesInDb(
+  policies: StorePolicies
+): Promise<StorePolicies> {
+  const path = 'settings/policies';
+  const ref = doc(db, 'settings', 'policies');
+  const clean: StorePolicies = {
+    brandLegalName: clampString(
+      policies.brandLegalName,
+      BLUEPRINT_LIMITS.BRAND_LEGAL_NAME_MAX,
+      DEFAULT_STORE_POLICIES.brandLegalName
+    ),
+    aboutStory: clampString(policies.aboutStory, BLUEPRINT_LIMITS.ABOUT_STORY_MAX),
+    shippingCardTitle: clampString(
+      policies.shippingCardTitle,
+      BLUEPRINT_LIMITS.POLICY_CARD_TITLE_MAX,
+      DEFAULT_STORE_POLICIES.shippingCardTitle
+    ),
+    shippingCardText: clampString(
+      policies.shippingCardText,
+      BLUEPRINT_LIMITS.POLICY_CARD_TEXT_MAX
+    ),
+    returnsCardTitle: clampString(
+      policies.returnsCardTitle,
+      BLUEPRINT_LIMITS.POLICY_CARD_TITLE_MAX,
+      DEFAULT_STORE_POLICIES.returnsCardTitle
+    ),
+    returnsCardText: clampString(
+      policies.returnsCardText,
+      BLUEPRINT_LIMITS.POLICY_CARD_TEXT_MAX
+    ),
+    careCardTitle: clampString(
+      policies.careCardTitle,
+      BLUEPRINT_LIMITS.POLICY_CARD_TITLE_MAX,
+      DEFAULT_STORE_POLICIES.careCardTitle
+    ),
+    careCardText: clampString(
+      policies.careCardText,
+      BLUEPRINT_LIMITS.POLICY_CARD_TEXT_MAX
+    ),
+    supportPhone: clampString(
+      policies.supportPhone,
+      BLUEPRINT_LIMITS.SUPPORT_PHONE_MAX
+    ),
+    supportHours: clampString(
+      policies.supportHours,
+      BLUEPRINT_LIMITS.SUPPORT_HOURS_MAX
+    ),
+    businessAddress: clampString(
+      policies.businessAddress,
+      BLUEPRINT_LIMITS.STORE_ADDRESS_MAX
+    ),
+    returnAddress: clampString(
+      policies.returnAddress,
+      BLUEPRINT_LIMITS.STORE_ADDRESS_MAX
+    ),
+    taxOrRegistrationId: clampString(
+      policies.taxOrRegistrationId,
+      BLUEPRINT_LIMITS.TAX_REG_ID_MAX
+    ),
+    shippingPolicy: clampString(
+      policies.shippingPolicy,
+      BLUEPRINT_LIMITS.POLICY_BODY_MAX
+    ),
+    returnRefundPolicy: clampString(
+      policies.returnRefundPolicy,
+      BLUEPRINT_LIMITS.POLICY_BODY_MAX
+    ),
+    privacyPolicy: clampString(
+      policies.privacyPolicy,
+      BLUEPRINT_LIMITS.POLICY_BODY_MAX
+    ),
+    termsConditions: clampString(
+      policies.termsConditions,
+      BLUEPRINT_LIMITS.POLICY_BODY_MAX
+    ),
+    safetyDisclaimer: clampString(
+      policies.safetyDisclaimer,
+      BLUEPRINT_LIMITS.SAFETY_DISCLAIMER_MAX
+    ),
+    footerTagline: clampString(
+      policies.footerTagline,
+      BLUEPRINT_LIMITS.FOOTER_TAGLINE_MAX
+    ),
+    footerShopHeading: clampString(
+      policies.footerShopHeading,
+      BLUEPRINT_LIMITS.FOOTER_HEADING_MAX,
+      DEFAULT_STORE_POLICIES.footerShopHeading
+    ),
+    footerPoliciesHeading: clampString(
+      policies.footerPoliciesHeading,
+      BLUEPRINT_LIMITS.FOOTER_HEADING_MAX,
+      DEFAULT_STORE_POLICIES.footerPoliciesHeading
+    ),
+    footerTrustText: clampString(
+      policies.footerTrustText,
+      BLUEPRINT_LIMITS.FOOTER_TRUST_MAX
+    ),
+    grievanceOfficerName: clampString(
+      policies.grievanceOfficerName,
+      BLUEPRINT_LIMITS.GRIEVANCE_NAME_MAX
+    ),
+    grievanceOfficerContact: clampString(
+      policies.grievanceOfficerContact,
+      BLUEPRINT_LIMITS.GRIEVANCE_CONTACT_MAX
+    ),
+    countryOfOrigin: clampString(
+      policies.countryOfOrigin,
+      BLUEPRINT_LIMITS.COUNTRY_ORIGIN_MAX
+    ),
+    grievancePolicy: clampString(
+      policies.grievancePolicy,
+      BLUEPRINT_LIMITS.GRIEVANCE_POLICY_MAX
     ),
   };
 

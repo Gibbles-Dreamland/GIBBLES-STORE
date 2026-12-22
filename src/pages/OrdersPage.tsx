@@ -14,14 +14,17 @@ import {
   ProductCategory,
   RouteView,
   ShippingAddress,
+  StorePolicies,
   StoreSettings,
 } from '../types';
 
 interface OrdersPageProps {
   shippingAddress: ShippingAddress;
   storeSettings: StoreSettings;
+  storePolicies: StorePolicies;
   onProductsChanged: (products: Product[]) => void;
   onSettingsChanged: (settings: StoreSettings) => void;
+  onPoliciesChanged: (policies: StorePolicies) => void;
   onNavigate: (route: RouteView, category?: ProductCategory | 'All') => void;
   onNotify: (msg: string) => void;
 }
@@ -60,18 +63,32 @@ const STATUS_BADGE: Record<
 export function OrdersPage({
   shippingAddress,
   storeSettings,
+  storePolicies,
   onProductsChanged,
   onSettingsChanged,
+  onPoliciesChanged,
   onNavigate,
   onNotify,
 }: OrdersPageProps) {
-  const { authReady, user, isAdmin, authBusy, signInWithGoogle, signOutUser } =
+  const { authReady, user, isAdmin, authBusy, authError, signInWithGoogle, signOutUser } =
     useFirebaseAuth();
   const [activeTab, setActiveTab] = useState<'mine' | 'store' | 'products'>('mine');
+  const [autoOpenedAdminTab, setAutoOpenedAdminTab] = useState(false);
   const [myOrders, setMyOrders] = useState<CustomerOrderRecord[]>([]);
   const [storeOrders, setStoreOrders] = useState<CustomerOrderRecord[]>([]);
   const [loading, setLoading] = useState(false);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (isAdmin && !autoOpenedAdminTab) {
+      setActiveTab('products');
+      setAutoOpenedAdminTab(true);
+    }
+    if (!isAdmin && autoOpenedAdminTab) {
+      setActiveTab('mine');
+      setAutoOpenedAdminTab(false);
+    }
+  }, [isAdmin, autoOpenedAdminTab]);
 
   const fetchOrders = useCallback(async () => {
     if (!authReady || !user) return;
@@ -176,6 +193,14 @@ export function OrdersPage({
           <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
             Sign in with your Google account to save your shopping bag, sync your wishlist across mobile and desktop, and view your order history.
           </p>
+          {authError && (
+            <div
+              role="alert"
+              className="w-full rounded-md bg-light-error-container text-light-on-error-container border border-light-error/30 px-gutter-md py-gutter-sm font-body text-body-md text-left"
+            >
+              {authError}
+            </div>
+          )}
           <button
             type="button"
             onClick={() => void signInWithGoogle()}
@@ -269,8 +294,10 @@ export function OrdersPage({
           {activeTab === 'products' && isAdmin ? (
             <ProductManager
               storeSettings={storeSettings}
+              storePolicies={storePolicies}
               onProductsChanged={onProductsChanged}
               onSettingsChanged={onSettingsChanged}
+              onPoliciesChanged={onPoliciesChanged}
               onNotify={onNotify}
             />
           ) : loading ? (
