@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export function normalizeImageUrl(raw: string): string {
   const trimmed = (raw || '').trim();
@@ -37,9 +37,16 @@ export function ProductImage({
 }: ProductImageProps) {
   const normalizedSrc = normalizeImageUrl(src);
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     setFailed(false);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    } else {
+      setLoaded(false);
+    }
   }, [normalizedSrc]);
 
   if (failed || !normalizedSrc) {
@@ -62,15 +69,27 @@ export function ProductImage({
   }
 
   return (
-    <img
-      src={normalizedSrc}
-      alt={alt}
-      loading={priority ? 'eager' : 'lazy'}
-      decoding="async"
-      fetchPriority={priority ? 'high' : 'auto'}
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-      className={className}
-    />
+    <div className="relative w-full h-full overflow-hidden">
+      {!loaded && (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-br from-light-surface-container-low via-light-surface-container to-light-surface-container-high animate-pulse"
+        />
+      )}
+      <img
+        ref={imgRef}
+        src={normalizedSrc}
+        alt={alt}
+        loading="eager"
+        decoding="async"
+        fetchPriority={priority ? 'high' : 'auto'}
+        referrerPolicy="no-referrer"
+        onLoad={() => setLoaded(true)}
+        onError={() => setFailed(true)}
+        className={`${className} transition-opacity duration-300 ${
+          loaded ? 'opacity-100' : 'opacity-0'
+        }`}
+      />
+    </div>
   );
 }

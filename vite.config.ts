@@ -85,12 +85,13 @@ export default defineConfig(() => {
               },
             },
             {
-              urlPattern: /^https:\/\/lh3\.googleusercontent\.com\/.*/i,
-              handler: 'StaleWhileRevalidate',
+              urlPattern:
+                /^https:\/\/(.*\.)?(dropbox\.com|dropboxusercontent\.com|res\.cloudinary\.com|i\.ibb\.co|i\.postimg\.cc)\/.*/i,
+              handler: 'CacheFirst',
               options: {
-                cacheName: 'gibbles-product-images',
+                cacheName: 'gibbles-product-images-v2',
                 expiration: {
-                  maxEntries: 30,
+                  maxEntries: 80,
                   maxAgeSeconds: 60 * 60 * 24 * 30,
                 },
                 cacheableResponse: {

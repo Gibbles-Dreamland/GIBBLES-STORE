@@ -101,8 +101,8 @@ export function PhotoOptimizer({
 }: PhotoOptimizerProps) {
   const [open, setOpen] = useState(false);
   const [preset, setPreset] = useState<OptimizerPreset>(defaultPreset);
-  const [format, setFormat] = useState<OutputFormat>('image/jpeg');
-  const [quality, setQuality] = useState(0.82);
+  const [format, setFormat] = useState<OutputFormat>('image/webp');
+  const [quality, setQuality] = useState(0.78);
 
   const [sourceFile, setSourceFile] = useState<File | null>(null);
   const [sourceDims, setSourceDims] = useState<{ w: number; h: number } | null>(null);
@@ -222,7 +222,7 @@ export function PhotoOptimizer({
             Auto Resize &amp; Optimize Photo
           </h4>
           <p className="font-body text-body-md text-light-on-surface-variant mt-0.5">
-            Shrinks large camera photos right in your browser so your website loads fast on phones. Download the smaller photo, upload it to Dropbox, and paste the link below.
+            Shrinks large camera photos right in your browser (WebP makes files smallest). For the fastest loading speed, upload the downloaded photo to <strong>Cloudinary</strong> or <strong>ImgBB</strong> instead of Dropbox, then paste the link below.
           </p>
         </div>
         <button
