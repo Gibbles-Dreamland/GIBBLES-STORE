@@ -14,6 +14,7 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
+import { normalizeImageUrl } from '../components/ProductImage';
 import { DEFAULT_STORE_POLICIES, DEFAULT_STORE_SETTINGS } from '../data/products';
 import {
   BLUEPRINT_LIMITS,
@@ -568,12 +569,12 @@ function toProductPayload(product: Product, productId: string) {
     'Untitled Product'
   );
   const cleanImage = clampString(
-    product.image,
+    normalizeImageUrl(product.image),
     BLUEPRINT_LIMITS.IMAGE_URL_MAX,
     '/images/cloud-knit-blanket.jpg'
   );
   const rawGallery = product.gallery
-    .map((g) => clampString(g.src, BLUEPRINT_LIMITS.IMAGE_URL_MAX))
+    .map((g) => clampString(normalizeImageUrl(g.src), BLUEPRINT_LIMITS.IMAGE_URL_MAX))
     .filter(Boolean)
     .slice(0, BLUEPRINT_LIMITS.GALLERY_MAX);
   const galleryUrls = rawGallery.length > 0 ? rawGallery : [cleanImage];
@@ -805,7 +806,7 @@ export async function saveStoreSettingsInDb(
       BLUEPRINT_LIMITS.HERO_SUBTITLE_MAX
     ),
     heroImageUrl: clampString(
-      settings.heroImageUrl,
+      normalizeImageUrl(settings.heroImageUrl),
       BLUEPRINT_LIMITS.IMAGE_URL_MAX,
       DEFAULT_STORE_SETTINGS.heroImageUrl
     ),

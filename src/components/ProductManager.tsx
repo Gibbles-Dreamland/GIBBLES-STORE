@@ -21,6 +21,7 @@ import {
   StorePolicies,
   StoreSettings,
 } from '../types';
+import { PhotoOptimizer } from './PhotoOptimizer';
 import { PoliciesEditor } from './PoliciesEditor';
 import { ProductImage } from './ProductImage';
 
@@ -698,6 +699,8 @@ export function ProductManager({
             Product Photos
           </h3>
 
+          <PhotoOptimizer defaultPreset="product" onNotify={onNotify} />
+
           <div className="flex flex-col sm:flex-row gap-gutter-md items-start">
             <div className="w-24 h-24 rounded-md overflow-hidden bg-light-surface-container-low border border-light-outline-variant shrink-0">
               <ProductImage
@@ -1188,6 +1191,8 @@ export function ProductManager({
                 />
               </label>
             </div>
+
+            <PhotoOptimizer defaultPreset="hero" onNotify={onNotify} />
           </div>
 
           <div className="flex justify-end border-t border-light-outline-variant pt-gutter-md">

@@ -133,6 +133,7 @@ export function HomePage({
               alt="Folded organic cotton baby blanket, soft knit mittens, and quilted nursery bag"
               fallbackLabel="Gibbles Newborn Collection"
               className="w-full h-full object-cover"
+              priority
             />
           </div>
         </div>
