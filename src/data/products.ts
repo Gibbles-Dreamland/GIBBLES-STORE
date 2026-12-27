@@ -38,6 +38,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Bisket Size Chart', url: '/images/bisket-blanket-sizes.webp', group: 'Bisket' },
   { label: 'Bisket Features', url: '/images/bisket-blanket-features.webp', group: 'Bisket' },
   { label: 'Bisket Baby Room', url: '/images/bisket-blanket-room.webp', group: 'Bisket' },
+  { label: 'Jamblu Main', url: '/images/jamblu-blanket-main.webp', group: 'Jamblu' },
+  { label: 'Jamblu Rolled', url: '/images/jamblu-blanket-rolled.webp', group: 'Jamblu' },
+  { label: 'Jamblu Size Chart', url: '/images/jamblu-blanket-sizes.webp', group: 'Jamblu' },
+  { label: 'Jamblu Features', url: '/images/jamblu-blanket-features.webp', group: 'Jamblu' },
+  { label: 'Jamblu Baby Room', url: '/images/jamblu-blanket-room.webp', group: 'Jamblu' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
