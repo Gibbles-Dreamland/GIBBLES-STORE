@@ -71,6 +71,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Moushi Hooded Story Guide', url: '/images/moushi-hooded-guide-story.webp', group: 'Moushi Hooded' },
   { label: 'Moushi Hooded Gifting', url: '/images/moushi-hooded-guide-gifting.webp', group: 'Moushi Hooded' },
   { label: 'Moushi Hooded Usage Moments', url: '/images/moushi-hooded-room.webp', group: 'Moushi Hooded' },
+  { label: 'Bisket Hooded Main', url: '/images/bisket-hooded-main.webp', group: 'Bisket Hooded' },
+  { label: 'Bisket Hooded Size Chart', url: '/images/bisket-hooded-sizes.webp', group: 'Bisket Hooded' },
+  { label: 'Bisket Hooded Features', url: '/images/bisket-hooded-features.webp', group: 'Bisket Hooded' },
+  { label: 'Bisket Hooded Gifting', url: '/images/bisket-hooded-guide-gifting.webp', group: 'Bisket Hooded' },
+  { label: 'Bisket Hooded Usage Moments', url: '/images/bisket-hooded-room.webp', group: 'Bisket Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
