@@ -65,6 +65,12 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Bajroo Hooded Story Guide', url: '/images/bajroo-hooded-guide-story.webp', group: 'Bajroo Hooded' },
   { label: 'Bajroo Hooded Gifting', url: '/images/bajroo-hooded-guide-gifting.webp', group: 'Bajroo Hooded' },
   { label: 'Bajroo Hooded Usage Moments', url: '/images/bajroo-hooded-room.webp', group: 'Bajroo Hooded' },
+  { label: 'Moushi Hooded Main', url: '/images/moushi-hooded-main.webp', group: 'Moushi Hooded' },
+  { label: 'Moushi Hooded Size Chart', url: '/images/moushi-hooded-sizes.webp', group: 'Moushi Hooded' },
+  { label: 'Moushi Hooded Features', url: '/images/moushi-hooded-features.webp', group: 'Moushi Hooded' },
+  { label: 'Moushi Hooded Story Guide', url: '/images/moushi-hooded-guide-story.webp', group: 'Moushi Hooded' },
+  { label: 'Moushi Hooded Gifting', url: '/images/moushi-hooded-guide-gifting.webp', group: 'Moushi Hooded' },
+  { label: 'Moushi Hooded Usage Moments', url: '/images/moushi-hooded-room.webp', group: 'Moushi Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
