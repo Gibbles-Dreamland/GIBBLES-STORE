@@ -14,7 +14,10 @@ function createDb() {
     return initializeFirestore(
       app,
       {
-        experimentalAutoDetectLongPolling: true,
+        experimentalForceLongPolling: true,
+        experimentalLongPollingOptions: {
+          timeoutSeconds: 15,
+        },
         ignoreUndefinedProperties: true,
       },
       firebaseConfig.firestoreDatabaseId
@@ -138,6 +141,14 @@ export function handleFirestoreError(
 }
 
 async function testConnection() {
+  if (
+    !firebaseConfig.projectId ||
+    !firebaseConfig.apiKey ||
+    !firebaseConfig.firestoreDatabaseId
+  ) {
+    console.error('Please check your Firebase configuration.');
+    return;
+  }
   if (typeof navigator !== 'undefined' && !navigator.onLine) {
     console.warn('Device appears offline; Firestore will reconnect when online.');
     return;
@@ -145,11 +156,23 @@ async function testConnection() {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
+    const code =
+      typeof error === 'object' && error !== null && 'code' in error
+        ? String((error as { code?: unknown }).code)
+        : '';
     if (
+      code === 'not-found' ||
+      code === 'invalid-argument' ||
+      code === 'failed-precondition'
+    ) {
+      console.error('Please check your Firebase configuration.', error);
+    } else if (
       error instanceof Error &&
       error.message.includes('the client is offline')
     ) {
-      console.error('Please check your Firebase configuration.');
+      console.warn(
+        'Cloud Firestore took longer than expected to respond; continuing with cached/default data until connected.'
+      );
     }
   }
 }

@@ -22,7 +22,7 @@ const SIDEBAR_CATEGORIES: Array<{
   { value: 'Blankets', desktopLabel: 'Blankets', mobileLabel: 'Blankets' },
   { value: 'Mittens', desktopLabel: 'Mittens', mobileLabel: 'Mittens' },
   { value: 'Bags', desktopLabel: 'Bags', mobileLabel: 'Bags' },
-  { value: 'Swaddles', desktopLabel: 'Swaddles', mobileLabel: 'Swaddles' },
+  { value: 'Swaddles', desktopLabel: 'Swaddles & Wrappers', mobileLabel: 'Swaddles' },
 ];
 
 type SortMode = 'featured' | 'price-asc' | 'price-desc';

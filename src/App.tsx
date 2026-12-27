@@ -11,6 +11,7 @@ import {
   INITIAL_SAVED_IDS,
   INITIAL_SHIPPING_ADDRESS,
   PRODUCTS,
+  SWADDLE_LISTINGS,
 } from './data/products';
 import { toSafeFirestoreId } from './firebase';
 import { AboutShippingPage } from './pages/AboutShippingPage';
@@ -62,7 +63,10 @@ export default function App() {
   const [route, setRoute] = useState<RouteView>('home');
   const [previousRoute, setPreviousRoute] = useState<RouteView>('home');
   const [activeCategory, setActiveCategory] = useState<ProductCategory | 'All'>('All');
-  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(() => [
+    ...PRODUCTS,
+    ...SWADDLE_LISTINGS,
+  ]);
   const [storeSettings, setStoreSettings] = useState<StoreSettings>(
     DEFAULT_STORE_SETTINGS
   );
@@ -122,7 +126,11 @@ export default function App() {
       ]);
       if (cancelled) return;
       if (liveProducts.length > 0) {
-        setProducts(liveProducts);
+        const existingIds = new Set(liveProducts.map((p) => p.id));
+        const missingSwaddles = SWADDLE_LISTINGS.filter(
+          (s) => !existingIds.has(s.id)
+        );
+        setProducts([...liveProducts, ...missingSwaddles]);
       }
       if (liveSettings) {
         setStoreSettings(liveSettings);

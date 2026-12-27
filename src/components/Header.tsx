@@ -512,7 +512,7 @@ export function Header({
                       { label: 'Organic Blankets', route: 'catalog', category: 'Blankets' },
                       { label: 'No-Scratch Mittens', route: 'catalog', category: 'Mittens' },
                       { label: 'Nursery Bags', route: 'catalog', category: 'Bags' },
-                      { label: 'Muslin Swaddles', route: 'catalog', category: 'Swaddles' },
+                      { label: 'Swaddles & Wrappers', route: 'catalog', category: 'Swaddles' },
                       { label: 'Saved Items', route: 'saved' },
                       {
                         label: isAdmin

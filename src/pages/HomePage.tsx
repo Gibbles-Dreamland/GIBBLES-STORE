@@ -13,7 +13,13 @@ interface HomePageProps {
   onNavigate: (route: RouteView, category?: ProductCategory | 'All') => void;
 }
 
+function isSwaddleWrapper(product: Product): boolean {
+  const text = `${product.name} ${product.subtitle}`.toLowerCase();
+  return product.category === 'Swaddles' || text.includes('swaddle');
+}
+
 function isHoodedBlanket(product: Product): boolean {
+  if (isSwaddleWrapper(product)) return false;
   const text = `${product.name} ${product.subtitle}`.toLowerCase();
   return /(hood|wrapper|bath towel)/.test(text);
 }
@@ -44,16 +50,18 @@ export function HomePage({
   const sortedActive = [...products].sort((a, b) => a.order - b.order);
 
   const allSeasonAll = sortedActive.filter(
-    (p) => p.category === 'Blankets' && !isHoodedBlanket(p)
+    (p) => p.category === 'Blankets' && !isHoodedBlanket(p) && !isSwaddleWrapper(p)
   );
   const hoodedAll = sortedActive.filter((p) => isHoodedBlanket(p));
+  const swaddlesAll = sortedActive.filter((p) => isSwaddleWrapper(p));
   const blanketsAllCount = allSeasonAll.length + hoodedAll.length;
   const capMittenAll = sortedActive.filter(
-    (p) => isCapMittenSet(p) && !isHoodedBlanket(p)
+    (p) => isCapMittenSet(p) && !isHoodedBlanket(p) && !isSwaddleWrapper(p)
   );
   const otherAll = sortedActive.filter(
     (p) =>
       p.category !== 'Blankets' &&
+      !isSwaddleWrapper(p) &&
       !isHoodedBlanket(p) &&
       !isCapMittenSet(p)
   );
@@ -66,18 +74,24 @@ export function HomePage({
 
   const allSeasonBlankets = allSeasonAll.filter(matchesQuery);
   const hoodedBlankets = hoodedAll.filter(matchesQuery);
+  const swaddleWrappers = swaddlesAll.filter(matchesQuery);
   const capMittenSets = capMittenAll.filter(matchesQuery);
   const otherEssentials = otherAll.filter(matchesQuery);
 
   const totalMatches =
     allSeasonBlankets.length +
     hoodedBlankets.length +
+    swaddleWrappers.length +
     capMittenSets.length +
     otherEssentials.length;
 
   const blanketsCover = pickCollectionImage(
     [...allSeasonAll, ...hoodedAll],
     '/images/moushi-blanket-main.webp'
+  );
+  const swaddlesCover = pickCollectionImage(
+    swaddlesAll.filter((p) => p.image.includes('-swaddle-main')),
+    '/images/kishy-swaddle-main.webp'
   );
   const capMittenCover = pickCollectionImage(
     capMittenAll,
@@ -192,7 +206,7 @@ export function HomePage({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-gutter-sm md:gap-gutter-lg items-stretch">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-stretch">
           <button
             type="button"
             onClick={() => scrollToSection('blankets-section')}
@@ -222,8 +236,35 @@ export function HomePage({
 
           <button
             type="button"
-            onClick={() => scrollToSection('cap-mitten-sets')}
+            onClick={() => scrollToSection('swaddles-section')}
             className="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col sm:flex-row items-center text-center sm:text-left gap-gutter-sm md:gap-gutter-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+          >
+            <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant shrink-0">
+              <ProductImage
+                src={swaddlesCover}
+                alt="Swaddles and baby wrappers"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-gutter-xs">
+              <h3 className="font-title text-title-md md:text-title-lg text-light-on-surface">
+                <span className="hidden md:inline">Swaddles &amp; Wrappers</span>
+                <span className="md:hidden">Swaddles</span>
+              </h3>
+              <p className="font-label md:font-body text-label-md md:text-body-md text-light-on-surface-variant">
+                <span className="hidden md:inline">Soft flannel newborn wraps</span>
+                <span className="md:hidden">Flannel wraps</span>
+              </p>
+              <span className="font-label text-label-sm text-light-primary tabular-nums">
+                {swaddlesAll.length} {swaddlesAll.length === 1 ? 'design' : 'designs'}
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('cap-mitten-sets')}
+            className="col-span-2 md:col-span-1 h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col sm:flex-row items-center text-center sm:text-left gap-gutter-sm md:gap-gutter-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
           >
             <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant shrink-0">
               <ProductImage
@@ -386,7 +427,54 @@ export function HomePage({
           </div>
         )}
 
-        {/* Category 2: Baby Cap & Mitten Sets */}
+        {/* Category 2: Swaddles & Wrappers */}
+        {swaddleWrappers.length > 0 && (
+          <section
+            id="swaddles-section"
+            aria-labelledby="swaddles-heading"
+            className="flex flex-col gap-gutter-md md:gap-gutter-lg scroll-mt-24"
+          >
+            <div className="flex items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+              <div className="flex flex-col gap-0.5">
+                <div className="flex items-baseline gap-gutter-sm">
+                  <h2
+                    id="swaddles-heading"
+                    className="font-headline text-headline-md md:text-headline-lg text-light-on-surface"
+                  >
+                    Swaddles &amp; Wrappers
+                  </h2>
+                  <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
+                    {swaddleWrappers.length}
+                  </span>
+                </div>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  Ultra-soft plush flannel baby swaddle wrappers in cute character designs.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('catalog', 'Swaddles')}
+                className="font-label text-label-md md:text-label-lg text-light-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              >
+                View all
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
+              {swaddleWrappers.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  storeSettings={storeSettings}
+                  onOpenProduct={onOpenProduct}
+                  onAddToBag={onAddToBag}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Category 3: Baby Cap & Mitten Sets */}
         {capMittenSets.length > 0 && (
           <section
             id="cap-mitten-sets"
@@ -454,7 +542,7 @@ export function HomePage({
                   </span>
                 </div>
                 <p className="font-body text-body-md text-light-on-surface-variant">
-                  Swaddles &amp; nursery bags.
+                  Nursery bags &amp; everyday essentials.
                 </p>
               </div>
               <button

@@ -3,6 +3,7 @@ import {
   BUILTIN_GALLERY_CHOICES,
   formatMoney,
   PRODUCTS as STARTER_PRODUCTS,
+  SWADDLE_LISTINGS,
 } from '../data/products';
 import {
   deleteProductInDb,
@@ -30,35 +31,41 @@ function getProductGalleryChoices(product: Product) {
     .map((g) => g.src)
     .join(' ')}`.toLowerCase();
 
-  const isHooded = /(hood|wrapper|bath towel)/i.test(
-    `${product.name} ${product.subtitle}`
-  );
+  const isSwaddle =
+    product.category === 'Swaddles' ||
+    /swaddle/i.test(`${product.name} ${product.subtitle}`);
+  const isHooded =
+    !isSwaddle &&
+    /(hood|wrapper|bath towel)/i.test(`${product.name} ${product.subtitle}`);
   const productGroups = Array.from(
     new Set(
       BUILTIN_GALLERY_CHOICES.map((c) => c.group).filter((g) => g !== 'Starter')
     )
   );
+  const stripSuffix = (group: string) =>
+    group.toLowerCase().replace(/\s+(hooded|swaddle)$/, '');
   const matchedGroup =
+    (isSwaddle &&
+      productGroups.find(
+        (group) =>
+          group.toLowerCase().endsWith(' swaddle') &&
+          haystack.includes(stripSuffix(group))
+      )) ||
     (isHooded &&
       productGroups.find(
         (group) =>
           group.toLowerCase().endsWith(' hooded') &&
-          haystack.includes(group.toLowerCase().replace(/\s+hooded$/, ''))
+          haystack.includes(stripSuffix(group))
       )) ||
     (!isHooded &&
+      !isSwaddle &&
       productGroups.find(
         (group) =>
           !group.toLowerCase().endsWith(' hooded') &&
+          !group.toLowerCase().endsWith(' swaddle') &&
           haystack.includes(group.toLowerCase())
       )) ||
-    productGroups.find(
-      (group) =>
-        isHooded === group.toLowerCase().endsWith(' hooded') &&
-        haystack.includes(group.toLowerCase().replace(/\s+hooded$/, ''))
-    ) ||
-    productGroups.find((group) =>
-      haystack.includes(group.toLowerCase().replace(/\s+hooded$/, ''))
-    );
+    productGroups.find((group) => haystack.includes(stripSuffix(group)));
 
   if (matchedGroup) {
     return {
@@ -235,6 +242,34 @@ export function ProductManager({
     } catch (err) {
       console.error('Failed to load starter products:', err);
       setLoadError('Could not load starter products. Please make sure you are signed in with mygibbles@gmail.com.');
+    } finally {
+      setSeeding(false);
+    }
+  };
+
+  const missingSwaddles = SWADDLE_LISTINGS.filter(
+    (s) => !dbProducts.some((p) => p.id === s.id)
+  );
+
+  const handleAddSwaddleListings = async () => {
+    if (missingSwaddles.length === 0) return;
+    setSeeding(true);
+    setLoadError(null);
+    try {
+      for (const item of missingSwaddles) {
+        await saveProductInDb(item);
+      }
+      const updated = await loadAllProductsForAdminFromDb();
+      setDbProducts(updated);
+      onProductsChangedRef.current(updated.filter((p) => p.active !== false));
+      onNotify(
+        `Added ${missingSwaddles.length} swaddle wrapper listings to your catalog!`
+      );
+    } catch (err) {
+      console.error('Failed to add swaddle listings:', err);
+      setLoadError(
+        'Could not save swaddle listings. Please make sure you are signed in with mygibbles@gmail.com.'
+      );
     } finally {
       setSeeding(false);
     }
@@ -1400,6 +1435,30 @@ export function ProductManager({
         </section>
       ) : (
         <div className="flex flex-col gap-gutter-md">
+          {missingSwaddles.length > 0 && (
+            <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div className="flex flex-col gap-0.5">
+                <p className="font-title text-title-md text-light-on-surface">
+                  {missingSwaddles.length} New Swaddle Wrapper{' '}
+                  {missingSwaddles.length === 1 ? 'Listing' : 'Listings'} Ready
+                </p>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  Save Kishy, Bisket, Singhu, Jamblu, Moushi &amp; Bajroo swaddles to your editable catalog so you can update prices, colors, or photos anytime.
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={seeding}
+                onClick={() => void handleAddSwaddleListings()}
+                className="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-md hover:bg-light-primary-container cursor-pointer disabled:opacity-60 whitespace-nowrap shrink-0"
+              >
+                {seeding
+                  ? 'Saving...'
+                  : `Add ${missingSwaddles.length} Swaddle Listings`}
+              </button>
+            </div>
+          )}
+
           {/* Search filter */}
           <div className="flex items-center gap-gutter-sm max-w-md rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-lg py-gutter-sm">
             <span className="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">
