@@ -54,6 +54,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Kishy Features', url: '/images/kishy-blanket-features.webp', group: 'Kishy' },
   { label: 'Kishy Baby Room', url: '/images/kishy-blanket-room.webp', group: 'Kishy' },
   { label: 'Pippo Main', url: '/images/pippo-hooded-main.webp', group: 'Pippo' },
+  { label: 'Pippo Size Chart', url: '/images/pippo-hooded-sizes.webp', group: 'Pippo' },
+  { label: 'Pippo Features', url: '/images/pippo-hooded-features.webp', group: 'Pippo' },
+  { label: 'Pippo Story Guide', url: '/images/pippo-hooded-guide-story.webp', group: 'Pippo' },
+  { label: 'Pippo Gifting', url: '/images/pippo-hooded-guide-gifting.webp', group: 'Pippo' },
+  { label: 'Pippo Usage Moments', url: '/images/pippo-hooded-room.webp', group: 'Pippo' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
