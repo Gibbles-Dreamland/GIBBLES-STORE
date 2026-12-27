@@ -82,6 +82,12 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Jamblu Hooded Story Guide', url: '/images/jamblu-hooded-guide-story.webp', group: 'Jamblu Hooded' },
   { label: 'Jamblu Hooded Gifting', url: '/images/jamblu-hooded-guide-gifting.webp', group: 'Jamblu Hooded' },
   { label: 'Jamblu Hooded Usage Moments', url: '/images/jamblu-hooded-room.webp', group: 'Jamblu Hooded' },
+  { label: 'Kishy Hooded Main', url: '/images/kishy-hooded-main.webp', group: 'Kishy Hooded' },
+  { label: 'Kishy Hooded Size Chart', url: '/images/kishy-hooded-sizes.webp', group: 'Kishy Hooded' },
+  { label: 'Kishy Hooded Features', url: '/images/kishy-hooded-features.webp', group: 'Kishy Hooded' },
+  { label: 'Kishy Hooded Story Guide', url: '/images/kishy-hooded-guide-story.webp', group: 'Kishy Hooded' },
+  { label: 'Kishy Hooded Gifting', url: '/images/kishy-hooded-guide-gifting.webp', group: 'Kishy Hooded' },
+  { label: 'Kishy Hooded Usage Moments', url: '/images/kishy-hooded-room.webp', group: 'Kishy Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
