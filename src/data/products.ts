@@ -17,6 +17,8 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   group: string;
 }> = [
   { label: 'Hero Flatlay', url: HERO_IMAGE_URL, group: 'Starter' },
+  { label: 'Hero Trio Nursery (Saved)', url: '/images/hero-trio-nursery.jpg', group: 'Starter' },
+  { label: 'Hero Celebration Collage', url: '/images/hero-celebration-collage.jpg', group: 'Starter' },
   { label: 'Cloud Knit Blanket', url: IMG_CLOUD_BLANKET, group: 'Starter' },
   { label: 'Honeycomb Mittens', url: IMG_HONEYCOMB_MITTENS, group: 'Starter' },
   { label: 'Oat Quilted Tote', url: IMG_QUILTED_BAG, group: 'Starter' },
