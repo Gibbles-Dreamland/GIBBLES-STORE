@@ -59,6 +59,12 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Pippo Story Guide', url: '/images/pippo-hooded-guide-story.webp', group: 'Pippo' },
   { label: 'Pippo Gifting', url: '/images/pippo-hooded-guide-gifting.webp', group: 'Pippo' },
   { label: 'Pippo Usage Moments', url: '/images/pippo-hooded-room.webp', group: 'Pippo' },
+  { label: 'Bajroo Hooded Main', url: '/images/bajroo-hooded-main.webp', group: 'Bajroo Hooded' },
+  { label: 'Bajroo Hooded Size Chart', url: '/images/bajroo-hooded-sizes.webp', group: 'Bajroo Hooded' },
+  { label: 'Bajroo Hooded Features', url: '/images/bajroo-hooded-features.webp', group: 'Bajroo Hooded' },
+  { label: 'Bajroo Hooded Story Guide', url: '/images/bajroo-hooded-guide-story.webp', group: 'Bajroo Hooded' },
+  { label: 'Bajroo Hooded Gifting', url: '/images/bajroo-hooded-guide-gifting.webp', group: 'Bajroo Hooded' },
+  { label: 'Bajroo Hooded Usage Moments', url: '/images/bajroo-hooded-room.webp', group: 'Bajroo Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {

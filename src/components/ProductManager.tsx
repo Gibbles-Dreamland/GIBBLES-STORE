@@ -30,14 +30,35 @@ function getProductGalleryChoices(product: Product) {
     .map((g) => g.src)
     .join(' ')}`.toLowerCase();
 
+  const isHooded = /(hood|wrapper|bath towel)/i.test(
+    `${product.name} ${product.subtitle}`
+  );
   const productGroups = Array.from(
     new Set(
       BUILTIN_GALLERY_CHOICES.map((c) => c.group).filter((g) => g !== 'Starter')
     )
   );
-  const matchedGroup = productGroups.find((group) =>
-    haystack.includes(group.toLowerCase())
-  );
+  const matchedGroup =
+    (isHooded &&
+      productGroups.find(
+        (group) =>
+          group.toLowerCase().endsWith(' hooded') &&
+          haystack.includes(group.toLowerCase().replace(/\s+hooded$/, ''))
+      )) ||
+    (!isHooded &&
+      productGroups.find(
+        (group) =>
+          !group.toLowerCase().endsWith(' hooded') &&
+          haystack.includes(group.toLowerCase())
+      )) ||
+    productGroups.find(
+      (group) =>
+        isHooded === group.toLowerCase().endsWith(' hooded') &&
+        haystack.includes(group.toLowerCase().replace(/\s+hooded$/, ''))
+    ) ||
+    productGroups.find((group) =>
+      haystack.includes(group.toLowerCase().replace(/\s+hooded$/, ''))
+    );
 
   if (matchedGroup) {
     return {
