@@ -24,6 +24,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{ label: string; url: string }> = [
   { label: 'Moushi Size Chart', url: '/images/moushi-blanket-sizes.webp' },
   { label: 'Moushi Features', url: '/images/moushi-blanket-features.webp' },
   { label: 'Moushi Baby Room', url: '/images/moushi-blanket-room.webp' },
+  { label: 'Bajroo Main', url: '/images/bajroo-blanket-main.webp' },
+  { label: 'Bajroo Rolled', url: '/images/bajroo-blanket-rolled.webp' },
+  { label: 'Bajroo Size Chart', url: '/images/bajroo-blanket-sizes.webp' },
+  { label: 'Bajroo Features', url: '/images/bajroo-blanket-features.webp' },
+  { label: 'Bajroo Baby Room', url: '/images/bajroo-blanket-room.webp' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
