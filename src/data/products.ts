@@ -19,6 +19,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{ label: string; url: string }> = [
   { label: 'Starlight Swaddle', url: IMG_MUSLIN_SWADDLE },
   { label: 'Waffle Blanket', url: IMG_WAFFLE_BLANKET },
   { label: 'Stroller Caddy', url: IMG_STROLLER_CADDY },
+  { label: 'Moushi Main', url: '/images/moushi-blanket-main.webp' },
+  { label: 'Moushi Rolled', url: '/images/moushi-blanket-rolled.webp' },
+  { label: 'Moushi Size Chart', url: '/images/moushi-blanket-sizes.webp' },
+  { label: 'Moushi Features', url: '/images/moushi-blanket-features.webp' },
+  { label: 'Moushi Baby Room', url: '/images/moushi-blanket-room.webp' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
