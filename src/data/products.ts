@@ -43,6 +43,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Jamblu Size Chart', url: '/images/jamblu-blanket-sizes.webp', group: 'Jamblu' },
   { label: 'Jamblu Features', url: '/images/jamblu-blanket-features.webp', group: 'Jamblu' },
   { label: 'Jamblu Baby Room', url: '/images/jamblu-blanket-room.webp', group: 'Jamblu' },
+  { label: 'Singhu Main', url: '/images/singhu-blanket-main.webp', group: 'Singhu' },
+  { label: 'Singhu Rolled', url: '/images/singhu-blanket-rolled.webp', group: 'Singhu' },
+  { label: 'Singhu Size Chart', url: '/images/singhu-blanket-sizes.webp', group: 'Singhu' },
+  { label: 'Singhu Features', url: '/images/singhu-blanket-features.webp', group: 'Singhu' },
+  { label: 'Singhu Baby Room', url: '/images/singhu-blanket-room.webp', group: 'Singhu' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
