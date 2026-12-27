@@ -11,24 +11,33 @@ const IMG_MUSLIN_SWADDLE = '/images/starlight-swaddle.jpg';
 const IMG_WAFFLE_BLANKET = '/images/waffle-blanket.jpg';
 const IMG_STROLLER_CADDY = '/images/stroller-caddy.jpg';
 
-export const BUILTIN_GALLERY_CHOICES: Array<{ label: string; url: string }> = [
-  { label: 'Hero Flatlay', url: HERO_IMAGE_URL },
-  { label: 'Cloud Knit Blanket', url: IMG_CLOUD_BLANKET },
-  { label: 'Honeycomb Mittens', url: IMG_HONEYCOMB_MITTENS },
-  { label: 'Oat Quilted Tote', url: IMG_QUILTED_BAG },
-  { label: 'Starlight Swaddle', url: IMG_MUSLIN_SWADDLE },
-  { label: 'Waffle Blanket', url: IMG_WAFFLE_BLANKET },
-  { label: 'Stroller Caddy', url: IMG_STROLLER_CADDY },
-  { label: 'Moushi Main', url: '/images/moushi-blanket-main.webp' },
-  { label: 'Moushi Rolled', url: '/images/moushi-blanket-rolled.webp' },
-  { label: 'Moushi Size Chart', url: '/images/moushi-blanket-sizes.webp' },
-  { label: 'Moushi Features', url: '/images/moushi-blanket-features.webp' },
-  { label: 'Moushi Baby Room', url: '/images/moushi-blanket-room.webp' },
-  { label: 'Bajroo Main', url: '/images/bajroo-blanket-main.webp' },
-  { label: 'Bajroo Rolled', url: '/images/bajroo-blanket-rolled.webp' },
-  { label: 'Bajroo Size Chart', url: '/images/bajroo-blanket-sizes.webp' },
-  { label: 'Bajroo Features', url: '/images/bajroo-blanket-features.webp' },
-  { label: 'Bajroo Baby Room', url: '/images/bajroo-blanket-room.webp' },
+export const BUILTIN_GALLERY_CHOICES: Array<{
+  label: string;
+  url: string;
+  group: string;
+}> = [
+  { label: 'Hero Flatlay', url: HERO_IMAGE_URL, group: 'Starter' },
+  { label: 'Cloud Knit Blanket', url: IMG_CLOUD_BLANKET, group: 'Starter' },
+  { label: 'Honeycomb Mittens', url: IMG_HONEYCOMB_MITTENS, group: 'Starter' },
+  { label: 'Oat Quilted Tote', url: IMG_QUILTED_BAG, group: 'Starter' },
+  { label: 'Starlight Swaddle', url: IMG_MUSLIN_SWADDLE, group: 'Starter' },
+  { label: 'Waffle Blanket', url: IMG_WAFFLE_BLANKET, group: 'Starter' },
+  { label: 'Stroller Caddy', url: IMG_STROLLER_CADDY, group: 'Starter' },
+  { label: 'Moushi Main', url: '/images/moushi-blanket-main.webp', group: 'Moushi' },
+  { label: 'Moushi Rolled', url: '/images/moushi-blanket-rolled.webp', group: 'Moushi' },
+  { label: 'Moushi Size Chart', url: '/images/moushi-blanket-sizes.webp', group: 'Moushi' },
+  { label: 'Moushi Features', url: '/images/moushi-blanket-features.webp', group: 'Moushi' },
+  { label: 'Moushi Baby Room', url: '/images/moushi-blanket-room.webp', group: 'Moushi' },
+  { label: 'Bajroo Main', url: '/images/bajroo-blanket-main.webp', group: 'Bajroo' },
+  { label: 'Bajroo Rolled', url: '/images/bajroo-blanket-rolled.webp', group: 'Bajroo' },
+  { label: 'Bajroo Size Chart', url: '/images/bajroo-blanket-sizes.webp', group: 'Bajroo' },
+  { label: 'Bajroo Features', url: '/images/bajroo-blanket-features.webp', group: 'Bajroo' },
+  { label: 'Bajroo Baby Room', url: '/images/bajroo-blanket-room.webp', group: 'Bajroo' },
+  { label: 'Bisket Main', url: '/images/bisket-blanket-main.webp', group: 'Bisket' },
+  { label: 'Bisket Rolled', url: '/images/bisket-blanket-rolled.webp', group: 'Bisket' },
+  { label: 'Bisket Size Chart', url: '/images/bisket-blanket-sizes.webp', group: 'Bisket' },
+  { label: 'Bisket Features', url: '/images/bisket-blanket-features.webp', group: 'Bisket' },
+  { label: 'Bisket Baby Room', url: '/images/bisket-blanket-room.webp', group: 'Bisket' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {

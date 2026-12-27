@@ -23,7 +23,43 @@ import {
 } from '../types';
 import { PhotoOptimizer } from './PhotoOptimizer';
 import { PoliciesEditor } from './PoliciesEditor';
-import { ProductImage } from './ProductImage';
+import { normalizeImageUrl, ProductImage } from './ProductImage';
+
+function getProductGalleryChoices(product: Product) {
+  const haystack = `${product.name} ${product.id} ${product.image} ${product.gallery
+    .map((g) => g.src)
+    .join(' ')}`.toLowerCase();
+
+  const productGroups = Array.from(
+    new Set(
+      BUILTIN_GALLERY_CHOICES.map((c) => c.group).filter((g) => g !== 'Starter')
+    )
+  );
+  const matchedGroup = productGroups.find((group) =>
+    haystack.includes(group.toLowerCase())
+  );
+
+  if (matchedGroup) {
+    return {
+      groupLabel: matchedGroup,
+      primary: BUILTIN_GALLERY_CHOICES.filter((c) => c.group === matchedGroup),
+      others: BUILTIN_GALLERY_CHOICES.filter((c) => c.group !== matchedGroup),
+    };
+  }
+
+  const starterChoices = BUILTIN_GALLERY_CHOICES.filter((c) => c.group === 'Starter');
+  const usedUrls = new Set([
+    normalizeImageUrl(product.image),
+    ...product.gallery.map((g) => normalizeImageUrl(g.src)),
+  ]);
+  const exactMatches = BUILTIN_GALLERY_CHOICES.filter((c) => usedUrls.has(c.url));
+  const primary = exactMatches.length > 0 ? exactMatches : starterChoices;
+  return {
+    groupLabel: exactMatches.length > 0 ? 'This Product' : 'Starter',
+    primary,
+    others: BUILTIN_GALLERY_CHOICES.filter((c) => !primary.includes(c)),
+  };
+}
 
 interface ProductManagerProps {
   storeSettings: StoreSettings;
@@ -107,6 +143,7 @@ export function ProductManager({
   const [isNew, setIsNew] = useState(false);
   const [newColorText, setNewColorText] = useState('');
   const [newGalleryUrl, setNewGalleryUrl] = useState('');
+  const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [savingProduct, setSavingProduct] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
 
@@ -186,6 +223,7 @@ export function ProductManager({
     setFormError(null);
     setNewColorText('');
     setNewGalleryUrl('');
+    setShowAllPhotos(false);
     setIsNew(true);
     setEditing(createEmptyProduct(dbProducts.length + 1));
   };
@@ -194,6 +232,7 @@ export function ProductManager({
     setFormError(null);
     setNewColorText('');
     setNewGalleryUrl('');
+    setShowAllPhotos(false);
     setIsNew(false);
     setEditing({
       ...product,
@@ -207,6 +246,7 @@ export function ProductManager({
     setFormError(null);
     setNewColorText('');
     setNewGalleryUrl('');
+    setShowAllPhotos(false);
     setIsNew(true);
     setEditing({
       ...product,
@@ -360,6 +400,18 @@ export function ProductManager({
 
   // --- Full-panel Product Editor ---
   if (editing) {
+    const { groupLabel, primary: productChoices, others: otherChoices } =
+      getProductGalleryChoices(editing);
+    const visibleChoices = showAllPhotos
+      ? [...productChoices, ...otherChoices]
+      : productChoices;
+    const normalizedGallerySet = new Set(
+      editing.gallery.map((g) => normalizeImageUrl(g.src))
+    );
+    const quickAddChoices = productChoices.filter(
+      (c) => !normalizedGallerySet.has(c.url)
+    );
+
     return (
       <section className="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
         <div className="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-md">
@@ -724,40 +776,62 @@ export function ProductManager({
                 />
               </label>
 
-              <p className="font-label text-label-md text-light-on-surface-variant mt-1">
-                Or quick-pick a built-in Gibbles photo:
-              </p>
-              <div className="flex flex-wrap gap-gutter-xs">
-                {BUILTIN_GALLERY_CHOICES.map((choice) => (
+              <div className="flex flex-wrap items-center justify-between gap-gutter-xs mt-1">
+                <p className="font-label text-label-md text-light-on-surface-variant">
+                  {groupLabel} photos (click to set as Main Photo):
+                </p>
+                {otherChoices.length > 0 && (
                   <button
-                    key={choice.url}
                     type="button"
-                    onClick={() =>
-                      setEditing({
-                        ...editing,
-                        image: choice.url,
-                        gallery:
-                          editing.gallery.length === 0
-                            ? [{ src: choice.url, alt: editing.name || choice.label }]
-                            : editing.gallery.map((g, i) =>
-                                i === 0 ? { src: choice.url, alt: g.alt } : g
-                              ),
-                      })
-                    }
-                    className={`w-12 h-12 rounded overflow-hidden border-2 cursor-pointer ${
-                      editing.image === choice.url
-                        ? 'border-light-primary'
-                        : 'border-light-outline-variant'
-                    }`}
-                    title={choice.label}
+                    onClick={() => setShowAllPhotos((prev) => !prev)}
+                    className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
                   >
-                    <ProductImage
-                      src={choice.url}
-                      alt={choice.label}
-                      className="w-full h-full object-cover"
-                    />
+                    {showAllPhotos
+                      ? `Show only ${groupLabel} photos`
+                      : `Browse all (${otherChoices.length} more)`}
                   </button>
-                ))}
+                )}
+              </div>
+              <div className="flex flex-wrap gap-gutter-xs">
+                {visibleChoices.map((choice) => {
+                  const isActive =
+                    normalizeImageUrl(editing.image) === choice.url;
+                  return (
+                    <button
+                      key={choice.url}
+                      type="button"
+                      onClick={() =>
+                        setEditing({
+                          ...editing,
+                          image: choice.url,
+                          gallery:
+                            editing.gallery.length === 0
+                              ? [{ src: choice.url, alt: editing.name || choice.label }]
+                              : editing.gallery.map((g, i) =>
+                                  i === 0 ? { src: choice.url, alt: g.alt } : g
+                                ),
+                        })
+                      }
+                      className={`group flex flex-col items-center gap-1 rounded-md p-1 border-2 cursor-pointer transition-colors ${
+                        isActive
+                          ? 'border-light-primary bg-light-surface-container-low'
+                          : 'border-light-outline-variant hover:border-light-primary/60'
+                      }`}
+                      title={choice.label}
+                    >
+                      <span className="w-12 h-12 rounded overflow-hidden block">
+                        <ProductImage
+                          src={choice.url}
+                          alt={choice.label}
+                          className="w-full h-full object-cover"
+                        />
+                      </span>
+                      <span className="font-label text-[10px] leading-tight text-light-on-surface-variant max-w-14 truncate">
+                        {choice.label.replace(`${choice.group} `, '')}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -790,6 +864,32 @@ export function ProductManager({
                 </div>
               ))}
             </div>
+            {quickAddChoices.length > 0 && editing.gallery.length < 6 && (
+              <div className="flex flex-wrap items-center gap-gutter-xs mt-1">
+                <span className="font-label text-label-sm text-light-on-surface-variant">
+                  Quick-add {groupLabel}:
+                </span>
+                {quickAddChoices.map((choice) => (
+                  <button
+                    key={choice.url}
+                    type="button"
+                    disabled={editing.gallery.length >= 6}
+                    onClick={() =>
+                      setEditing({
+                        ...editing,
+                        gallery: [
+                          ...editing.gallery,
+                          { src: choice.url, alt: `${editing.name || choice.label}` },
+                        ],
+                      })
+                    }
+                    className="inline-flex items-center gap-1 rounded-full border border-light-outline-variant bg-light-surface-container-low px-gutter-sm py-1 font-label text-label-sm text-light-primary hover:bg-light-surface-container cursor-pointer disabled:opacity-50"
+                  >
+                    + {choice.label.replace(`${choice.group} `, '')}
+                  </button>
+                ))}
+              </div>
+            )}
             <div className="flex items-center gap-gutter-sm max-w-lg mt-1">
               <input
                 type="text"

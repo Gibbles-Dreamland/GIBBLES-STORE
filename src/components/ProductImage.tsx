@@ -3,10 +3,23 @@ import { useEffect, useRef, useState } from 'react';
 export function normalizeImageUrl(raw: string): string {
   const trimmed = (raw || '').trim();
   if (!trimmed) return '';
+  if (trimmed.startsWith('public/images/')) {
+    return `/${trimmed.slice('public/'.length)}`;
+  }
+  if (trimmed.startsWith('images/')) {
+    return `/${trimmed}`;
+  }
   if (!/^https?:\/\//i.test(trimmed)) return trimmed;
   try {
     const parsed = new URL(trimmed);
     const host = parsed.hostname.toLowerCase();
+    if (
+      host.endsWith('.run.app') &&
+      (host.startsWith('ais-dev-') || host.startsWith('ais-pre-')) &&
+      parsed.pathname.startsWith('/images/')
+    ) {
+      return parsed.pathname;
+    }
     if (host === 'dropbox.com' || host === 'www.dropbox.com') {
       if (parsed.pathname.startsWith('/s/') || parsed.pathname.startsWith('/scl/fi/')) {
         parsed.searchParams.delete('dl');
