@@ -76,6 +76,12 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Bisket Hooded Features', url: '/images/bisket-hooded-features.webp', group: 'Bisket Hooded' },
   { label: 'Bisket Hooded Gifting', url: '/images/bisket-hooded-guide-gifting.webp', group: 'Bisket Hooded' },
   { label: 'Bisket Hooded Usage Moments', url: '/images/bisket-hooded-room.webp', group: 'Bisket Hooded' },
+  { label: 'Jamblu Hooded Main', url: '/images/jamblu-hooded-main.webp', group: 'Jamblu Hooded' },
+  { label: 'Jamblu Hooded Size Chart', url: '/images/jamblu-hooded-sizes.webp', group: 'Jamblu Hooded' },
+  { label: 'Jamblu Hooded Features', url: '/images/jamblu-hooded-features.webp', group: 'Jamblu Hooded' },
+  { label: 'Jamblu Hooded Story Guide', url: '/images/jamblu-hooded-guide-story.webp', group: 'Jamblu Hooded' },
+  { label: 'Jamblu Hooded Gifting', url: '/images/jamblu-hooded-guide-gifting.webp', group: 'Jamblu Hooded' },
+  { label: 'Jamblu Hooded Usage Moments', url: '/images/jamblu-hooded-room.webp', group: 'Jamblu Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
