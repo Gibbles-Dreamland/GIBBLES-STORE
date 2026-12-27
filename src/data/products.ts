@@ -88,6 +88,12 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Kishy Hooded Story Guide', url: '/images/kishy-hooded-guide-story.webp', group: 'Kishy Hooded' },
   { label: 'Kishy Hooded Gifting', url: '/images/kishy-hooded-guide-gifting.webp', group: 'Kishy Hooded' },
   { label: 'Kishy Hooded Usage Moments', url: '/images/kishy-hooded-room.webp', group: 'Kishy Hooded' },
+  { label: 'Singhu Hooded Main', url: '/images/singhu-hooded-main.webp', group: 'Singhu Hooded' },
+  { label: 'Singhu Hooded Size Chart', url: '/images/singhu-hooded-sizes.webp', group: 'Singhu Hooded' },
+  { label: 'Singhu Hooded Features', url: '/images/singhu-hooded-features.webp', group: 'Singhu Hooded' },
+  { label: 'Singhu Hooded Story Guide', url: '/images/singhu-hooded-guide-story.webp', group: 'Singhu Hooded' },
+  { label: 'Singhu Hooded Gifting', url: '/images/singhu-hooded-guide-gifting.webp', group: 'Singhu Hooded' },
+  { label: 'Singhu Hooded Usage Moments', url: '/images/singhu-hooded-room.webp', group: 'Singhu Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
