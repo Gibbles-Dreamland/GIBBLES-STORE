@@ -95,6 +95,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Singhu Hooded Gifting', url: '/images/singhu-hooded-guide-gifting.webp', group: 'Singhu Hooded' },
   { label: 'Singhu Hooded Usage Moments', url: '/images/singhu-hooded-room.webp', group: 'Singhu Hooded' },
   { label: 'Sheepu Hooded Main', url: '/images/sheepu-hooded-main.webp', group: 'Sheepu Hooded' },
+  { label: 'Sheepu Hooded Nursery', url: '/images/sheepu-hooded-nursery.webp', group: 'Sheepu Hooded' },
+  { label: 'Sheepu Hooded Size Chart', url: '/images/sheepu-hooded-sizes.webp', group: 'Sheepu Hooded' },
+  { label: 'Sheepu Hooded Features', url: '/images/sheepu-hooded-features.webp', group: 'Sheepu Hooded' },
+  { label: 'Sheepu Hooded Gifting', url: '/images/sheepu-hooded-guide-gifting.webp', group: 'Sheepu Hooded' },
+  { label: 'Sheepu Hooded Usage Moments', url: '/images/sheepu-hooded-room.webp', group: 'Sheepu Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
