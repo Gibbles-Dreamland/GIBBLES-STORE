@@ -48,6 +48,11 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Singhu Size Chart', url: '/images/singhu-blanket-sizes.webp', group: 'Singhu' },
   { label: 'Singhu Features', url: '/images/singhu-blanket-features.webp', group: 'Singhu' },
   { label: 'Singhu Baby Room', url: '/images/singhu-blanket-room.webp', group: 'Singhu' },
+  { label: 'Kishy Main', url: '/images/kishy-blanket-main.webp', group: 'Kishy' },
+  { label: 'Kishy Rolled', url: '/images/kishy-blanket-rolled.webp', group: 'Kishy' },
+  { label: 'Kishy Size Chart', url: '/images/kishy-blanket-sizes.webp', group: 'Kishy' },
+  { label: 'Kishy Features', url: '/images/kishy-blanket-features.webp', group: 'Kishy' },
+  { label: 'Kishy Baby Room', url: '/images/kishy-blanket-room.webp', group: 'Kishy' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
