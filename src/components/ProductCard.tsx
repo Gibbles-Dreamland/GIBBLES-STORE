@@ -48,6 +48,33 @@ export function ProductCard({
           <p className="font-body text-label-md md:text-body-md text-light-on-surface-variant line-clamp-1">
             {product.subtitle}
           </p>
+          {product.rating > 0 && (
+            <div
+              className="mt-0.5 inline-flex items-center gap-1 self-start"
+              role="img"
+              aria-label={
+                product.reviewCount > 0
+                  ? `Rated ${product.rating.toFixed(1)} out of 5 from ${product.reviewCount} reviews`
+                  : `Rated ${product.rating.toFixed(1)} out of 5`
+              }
+            >
+              <svg
+                viewBox="0 0 20 20"
+                className="w-3 h-3 shrink-0 text-accent/85 fill-current -translate-y-[0.5px]"
+                aria-hidden="true"
+              >
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+              </svg>
+              <span className="font-label text-label-sm font-medium text-light-on-surface-variant tabular-nums leading-none">
+                {product.rating.toFixed(1)}
+              </span>
+              {product.reviewCount > 0 && (
+                <span className="font-body text-label-sm text-light-on-surface-variant/65 tabular-nums leading-none">
+                  ({product.reviewCount})
+                </span>
+              )}
+            </div>
+          )}
         </header>
       </div>
 
