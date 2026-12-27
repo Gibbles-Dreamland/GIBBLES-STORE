@@ -797,6 +797,39 @@ export function ProductManager({
                 />
               </label>
 
+              {editing.image.trim() && (
+                <div className="flex flex-wrap items-center gap-gutter-xs">
+                  <a
+                    href={normalizeImageUrl(editing.image)}
+                    download={
+                      normalizeImageUrl(editing.image).split('/').pop() ||
+                      `${slugifyProductId(editing.name || 'sku')}-main.webp`
+                    }
+                    className="inline-flex items-center gap-1 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container px-gutter-sm py-1 font-label text-label-sm text-light-on-surface transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[15px]">download</span>
+                    Download Image
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const raw = normalizeImageUrl(editing.image);
+                      const shareUrl = raw.startsWith('http')
+                        ? raw
+                        : `${window.location.origin}${raw.startsWith('/') ? '' : '/'}${raw}`;
+                      void navigator.clipboard?.writeText(shareUrl).then(
+                        () => onNotify('Image link copied! Ready to paste or share.'),
+                        () => onNotify(shareUrl)
+                      );
+                    }}
+                    className="inline-flex items-center gap-1 rounded border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container px-gutter-sm py-1 font-label text-label-sm text-light-on-surface cursor-pointer transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[15px]">link</span>
+                    Copy Share Link
+                  </button>
+                </div>
+              )}
+
               <div className="flex flex-wrap items-center justify-between gap-gutter-xs mt-1">
                 <p className="font-label text-label-md text-light-on-surface-variant">
                   {groupLabel} photos (click to set as Main Photo):

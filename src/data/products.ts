@@ -94,6 +94,7 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Singhu Hooded Story Guide', url: '/images/singhu-hooded-guide-story.webp', group: 'Singhu Hooded' },
   { label: 'Singhu Hooded Gifting', url: '/images/singhu-hooded-guide-gifting.webp', group: 'Singhu Hooded' },
   { label: 'Singhu Hooded Usage Moments', url: '/images/singhu-hooded-room.webp', group: 'Singhu Hooded' },
+  { label: 'Sheepu Hooded Main', url: '/images/sheepu-hooded-main.webp', group: 'Sheepu Hooded' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
