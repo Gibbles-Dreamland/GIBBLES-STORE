@@ -90,12 +90,13 @@ export default defineConfig(() => {
             },
             {
               urlPattern: /\/images\/.*\.(webp|jpg|jpeg|png)$/i,
-              handler: 'CacheFirst',
+              handler: 'NetworkFirst',
               options: {
-                cacheName: 'gibbles-local-images-v1',
+                cacheName: 'gibbles-local-images-v2',
+                networkTimeoutSeconds: 3,
                 expiration: {
                   maxEntries: 120,
-                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                  maxAgeSeconds: 60 * 60 * 24 * 7,
                 },
                 cacheableResponse: {
                   statuses: [0, 200],
