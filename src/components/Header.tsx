@@ -205,7 +205,7 @@ export function Header({
                     value={searchQuery}
                     onChange={(e) => onSearchChange(e.target.value)}
                     aria-label="Search Gibbles baby products"
-                    placeholder="Search blankets, mittens, bags..."
+                    placeholder="Search Gibbles..."
                     className="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0"
                   />
                   <button

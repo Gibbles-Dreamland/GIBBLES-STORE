@@ -91,7 +91,7 @@ export function SavedItemsPage({
                       <button
                         type="button"
                         onClick={() => onOpenProduct(product.id)}
-                        className="text-left font-title text-title-md text-light-on-surface hover:text-light-primary cursor-pointer"
+                        className="text-left font-title text-title-md leading-snug text-light-on-surface hover:text-light-primary line-clamp-2 cursor-pointer"
                       >
                         {product.name}
                       </button>
@@ -110,13 +110,13 @@ export function SavedItemsPage({
                         </span>
                       </button>
                     </div>
-                    <p className="font-body text-body-md text-light-on-surface-variant">
+                    <p className="font-body text-body-md text-light-on-surface-variant line-clamp-1">
                       {product.colors[0]} • {product.subtitle}
                     </p>
                   </header>
 
-                  <footer className="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
-                    <span className="font-label text-label-lg text-light-on-surface tabular-nums">
+                  <footer className="flex items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60">
+                    <span className="font-headline text-[1.05rem] md:text-[1.15rem] font-semibold text-light-primary tabular-nums">
                       {formatMoney(product.price, storeSettings)}
                     </span>
                     <button
