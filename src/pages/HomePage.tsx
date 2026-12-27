@@ -1,5 +1,4 @@
-import { FormEvent, useState } from 'react';
-import { CATEGORY_CARDS } from '../data/products';
+import { FormEvent } from 'react';
 import { Product, ProductCategory, RouteView, StoreSettings } from '../types';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImage } from '../components/ProductImage';
@@ -14,13 +13,22 @@ interface HomePageProps {
   onNavigate: (route: RouteView, category?: ProductCategory | 'All') => void;
 }
 
-const FILTER_OPTIONS: Array<ProductCategory | 'All'> = [
-  'All',
-  'Blankets',
-  'Mittens',
-  'Bags',
-  'Swaddles',
-];
+function isHoodedBlanket(product: Product): boolean {
+  const text = `${product.name} ${product.subtitle}`.toLowerCase();
+  return /(hood|wrapper|bath towel)/.test(text);
+}
+
+function isCapMittenSet(product: Product): boolean {
+  const text = `${product.name} ${product.subtitle}`.toLowerCase();
+  return product.category === 'Mittens' || /(mitten|\bcap\b)/.test(text);
+}
+
+function pickCollectionImage(items: Product[], fallbackUrl: string): string {
+  const custom = items.find(
+    (p) => p.image && !p.image.includes('hero-collection.jpg')
+  );
+  return custom ? custom.image : fallbackUrl;
+}
 
 export function HomePage({
   products,
@@ -31,24 +39,53 @@ export function HomePage({
   onAddToBag,
   onNavigate,
 }: HomePageProps) {
-  const [activeFilter, setActiveFilter] = useState<ProductCategory | 'All'>('All');
-
-  const bestsellers = products.filter((p) => p.isBestseller);
   const query = searchQuery.trim().toLowerCase();
 
-  const filteredProducts = bestsellers.filter((p) => {
-    const matchesCat = activeFilter === 'All' || p.category === activeFilter;
-    const matchesQuery =
-      !query ||
-      p.name.toLowerCase().includes(query) ||
-      p.category.toLowerCase().includes(query) ||
-      p.subtitle.toLowerCase().includes(query);
-    return matchesCat && matchesQuery;
-  });
+  const sortedActive = [...products].sort((a, b) => a.order - b.order);
 
-  const handleCategoryClick = (category: ProductCategory) => {
-    setActiveFilter(category);
-    const el = document.getElementById('bestsellers');
+  const allSeasonAll = sortedActive.filter(
+    (p) => p.category === 'Blankets' && !isHoodedBlanket(p)
+  );
+  const hoodedAll = sortedActive.filter((p) => isHoodedBlanket(p));
+  const blanketsAllCount = allSeasonAll.length + hoodedAll.length;
+  const capMittenAll = sortedActive.filter(
+    (p) => isCapMittenSet(p) && !isHoodedBlanket(p)
+  );
+  const otherAll = sortedActive.filter(
+    (p) =>
+      p.category !== 'Blankets' &&
+      !isHoodedBlanket(p) &&
+      !isCapMittenSet(p)
+  );
+
+  const matchesQuery = (p: Product) =>
+    !query ||
+    p.name.toLowerCase().includes(query) ||
+    p.category.toLowerCase().includes(query) ||
+    p.subtitle.toLowerCase().includes(query);
+
+  const allSeasonBlankets = allSeasonAll.filter(matchesQuery);
+  const hoodedBlankets = hoodedAll.filter(matchesQuery);
+  const capMittenSets = capMittenAll.filter(matchesQuery);
+  const otherEssentials = otherAll.filter(matchesQuery);
+
+  const totalMatches =
+    allSeasonBlankets.length +
+    hoodedBlankets.length +
+    capMittenSets.length +
+    otherEssentials.length;
+
+  const blanketsCover = pickCollectionImage(
+    [...allSeasonAll, ...hoodedAll],
+    '/images/moushi-blanket-main.webp'
+  );
+  const capMittenCover = pickCollectionImage(
+    capMittenAll,
+    '/images/honeycomb-mittens.jpg'
+  );
+
+  const scrollToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -56,10 +93,7 @@ export function HomePage({
 
   const handleMobileSearchSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const el = document.getElementById('bestsellers');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSection('bestsellers');
   };
 
   return (
@@ -76,7 +110,7 @@ export function HomePage({
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search Gibbles baby products"
-            placeholder="Search blankets, mittens, bags..."
+            placeholder="Search blankets, characters, wraps..."
             className="w-full border-0 bg-transparent p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-0"
           />
           <button
@@ -112,17 +146,17 @@ export function HomePage({
 
             <div className="flex flex-wrap items-center gap-gutter-sm md:gap-gutter-md pt-gutter-xs md:pt-0">
               <a
-                href="#bestsellers"
+                href="#all-season-blankets"
                 className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-95 whitespace-nowrap shrink-0"
               >
-                Shop Essentials
+                Shop Blankets
               </a>
               <button
                 type="button"
                 onClick={() => onNavigate('catalog', 'All')}
                 className="hidden md:inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 active:scale-95 whitespace-nowrap shrink-0 cursor-pointer"
               >
-                Browse Catalog
+                Browse Shop
               </button>
             </div>
           </div>
@@ -153,102 +187,301 @@ export function HomePage({
             onClick={() => onNavigate('catalog', 'All')}
             className="font-label text-label-md md:text-label-lg text-light-primary hover:underline cursor-pointer"
           >
-            <span className="hidden md:inline">View all essentials</span>
+            <span className="hidden md:inline">View all in Shop</span>
             <span className="md:hidden">View all</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-gutter-sm md:gap-gutter-lg items-stretch">
-          {CATEGORY_CARDS.map((cat) => (
-            <button
-              key={cat.category}
-              type="button"
-              onClick={() => handleCategoryClick(cat.category)}
-              className="h-full rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col md:flex-row items-center text-center md:text-left gap-gutter-sm md:gap-gutter-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
-            >
-              <div className="w-14 h-14 md:w-20 md:h-20 rounded-full bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant shrink-0">
-                <ProductImage
-                  src={cat.image}
-                  alt={cat.alt}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="flex flex-col gap-gutter-xs">
-                <h3 className="font-title text-title-md md:text-title-lg text-light-on-surface">
-                  <span className="hidden md:inline">{cat.titleDesktop}</span>
-                  <span className="md:hidden">{cat.titleMobile}</span>
-                </h3>
-                <p className="font-label md:font-body text-label-md md:text-body-md text-light-on-surface-variant">
-                  <span className="hidden md:inline">{cat.subtitleDesktop}</span>
-                  <span className="md:hidden">{cat.subtitleMobile}</span>
-                </p>
-              </div>
-            </button>
-          ))}
+        <div className="grid grid-cols-2 gap-gutter-sm md:gap-gutter-lg items-stretch">
+          <button
+            type="button"
+            onClick={() => scrollToSection('blankets-section')}
+            className="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col sm:flex-row items-center text-center sm:text-left gap-gutter-sm md:gap-gutter-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+          >
+            <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant shrink-0">
+              <ProductImage
+                src={blanketsCover}
+                alt="Baby blankets and hooded wrappers"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-gutter-xs">
+              <h3 className="font-title text-title-md md:text-title-lg text-light-on-surface">
+                <span className="hidden md:inline">Baby Blankets &amp; Wrappers</span>
+                <span className="md:hidden">Blankets &amp; Wrappers</span>
+              </h3>
+              <p className="font-label md:font-body text-label-md md:text-body-md text-light-on-surface-variant">
+                <span className="hidden md:inline">All-season &amp; hooded styles</span>
+                <span className="md:hidden">All-season &amp; hooded</span>
+              </p>
+              <span className="font-label text-label-sm text-light-primary tabular-nums">
+                {blanketsAllCount} {blanketsAllCount === 1 ? 'design' : 'designs'}
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollToSection('cap-mitten-sets')}
+            className="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-md md:p-gutter-lg flex flex-col sm:flex-row items-center text-center sm:text-left gap-gutter-sm md:gap-gutter-lg transition-all duration-state-change ease-state-change hover:bg-light-surface-container hover:border-light-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary cursor-pointer"
+          >
+            <div className="w-16 h-16 md:w-24 md:h-24 rounded-full bg-light-surface-container-lowest overflow-hidden border border-light-outline-variant shrink-0">
+              <ProductImage
+                src={capMittenCover}
+                alt="Baby cap and mitten sets"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col gap-gutter-xs">
+              <h3 className="font-title text-title-md md:text-title-lg text-light-on-surface">
+                <span className="hidden md:inline">Baby Cap &amp; Mitten Sets</span>
+                <span className="md:hidden">Cap &amp; Mitten Sets</span>
+              </h3>
+              <p className="font-label md:font-body text-label-md md:text-body-md text-light-on-surface-variant">
+                <span className="hidden md:inline">Soft everyday newborn sets</span>
+                <span className="md:hidden">Newborn sets</span>
+              </p>
+              <span className="font-label text-label-sm text-light-primary tabular-nums">
+                {capMittenAll.length} {capMittenAll.length === 1 ? 'design' : 'designs'}
+              </span>
+            </div>
+          </button>
         </div>
       </section>
 
-      {/* Bestselling Essentials + Filter Chips */}
-      <section
-        id="bestsellers"
-        aria-labelledby="bestsellers-heading"
-        className="flex flex-col gap-gutter-md md:gap-gutter-lg"
-      >
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
-          <div className="flex items-baseline justify-between md:justify-start gap-gutter-md">
-            <h2
-              id="bestsellers-heading"
-              className="font-headline text-headline-md md:text-headline-lg text-light-on-surface"
+      {/* Product Collections */}
+      <div id="bestsellers" className="flex flex-col gap-gutter-xl md:gap-section">
+        {query && (
+          <div className="flex items-center justify-between gap-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm">
+            <p className="font-body text-body-md text-light-on-surface-variant">
+              Showing <span className="font-semibold text-light-on-surface tabular-nums">{totalMatches}</span>{' '}
+              {totalMatches === 1 ? 'result' : 'results'} for &ldquo;{searchQuery.trim()}&rdquo;
+            </p>
+            <button
+              type="button"
+              onClick={() => onSearchChange('')}
+              className="font-label text-label-md text-light-primary hover:underline cursor-pointer shrink-0"
             >
-              Bestselling Essentials
-            </h2>
-            <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
-              {filteredProducts.length}{' '}
-              {filteredProducts.length === 1 ? 'item' : 'items'}
-            </span>
+              Clear
+            </button>
           </div>
+        )}
 
-          {/* Category Filter Chips */}
+        {/* Category 1: Baby Blankets & Wrappers */}
+        {(allSeasonBlankets.length > 0 || hoodedBlankets.length > 0) && (
           <div
-            className="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs md:pb-0"
-            role="group"
-            aria-label="Filter products by category"
+            id="blankets-section"
+            className="flex flex-col gap-gutter-lg md:gap-gutter-xl scroll-mt-24"
           >
-            {FILTER_OPTIONS.map((category) => {
-              const isSelected = activeFilter === category;
-              return (
+            <div className="flex flex-col gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+              <div className="flex items-baseline justify-between gap-gutter-md">
+                <h2 className="font-headline text-headline-md md:text-headline-lg text-light-on-surface">
+                  Baby Blankets &amp; Wrappers
+                </h2>
                 <button
-                  key={category}
                   type="button"
-                  aria-pressed={isSelected}
-                  onClick={() => setActiveFilter(category)}
-                  className={`shrink-0 inline-flex items-center justify-center rounded-full px-gutter-lg py-gutter-sm font-label text-label-md transition-colors duration-state-change ease-state-change cursor-pointer ${
-                    isSelected
-                      ? 'bg-light-primary text-light-on-primary'
-                      : 'bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container'
-                  }`}
+                  onClick={() => onNavigate('catalog', 'Blankets')}
+                  className="font-label text-label-md md:text-label-lg text-light-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
                 >
-                  {category}
+                  View all
                 </button>
-              );
-            })}
-          </div>
-        </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-gutter-sm">
+                {allSeasonBlankets.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('all-season-blankets')}
+                    className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface cursor-pointer transition-colors"
+                  >
+                    All-Season Blankets ({allSeasonBlankets.length})
+                  </button>
+                )}
+                {hoodedBlankets.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection('hooded-blankets')}
+                    className="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary px-gutter-md py-gutter-xs font-label text-label-md text-light-on-surface cursor-pointer transition-colors"
+                  >
+                    Hooded Wrappers ({hoodedBlankets.length})
+                  </button>
+                )}
+              </div>
+            </div>
 
-        {/* Product Grid */}
-        {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
-            {filteredProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                storeSettings={storeSettings}
-                onOpenProduct={onOpenProduct}
-                onAddToBag={onAddToBag}
-              />
-            ))}
+            {/* Sub-category 1A: All-Season Blankets */}
+            {allSeasonBlankets.length > 0 && (
+              <section
+                id="all-season-blankets"
+                aria-labelledby="all-season-heading"
+                className="flex flex-col gap-gutter-md scroll-mt-24"
+              >
+                <div className="flex flex-col gap-0.5">
+                  <div className="flex items-baseline gap-gutter-sm">
+                    <h3
+                      id="all-season-heading"
+                      className="font-title text-title-lg md:text-headline-md text-light-on-surface"
+                    >
+                      All-Season Blankets
+                    </h3>
+                    <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
+                      {allSeasonBlankets.length}
+                    </span>
+                  </div>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    Soft embroidered spread sheets for cozy everyday comfort.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
+                  {allSeasonBlankets.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      storeSettings={storeSettings}
+                      onOpenProduct={onOpenProduct}
+                      onAddToBag={onAddToBag}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Sub-category 1B: Hooded Blankets & Wrappers */}
+            {hoodedBlankets.length > 0 && (
+              <section
+                id="hooded-blankets"
+                aria-labelledby="hooded-heading"
+                className="flex flex-col gap-gutter-md scroll-mt-24"
+              >
+                <div className="flex flex-col gap-0.5">
+                  <div className="flex items-baseline gap-gutter-sm">
+                    <h3
+                      id="hooded-heading"
+                      className="font-title text-title-lg md:text-headline-md text-light-on-surface"
+                    >
+                      Hooded Blankets &amp; Wrappers
+                    </h3>
+                    <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
+                      {hoodedBlankets.length}
+                    </span>
+                  </div>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    Newborn hooded wrappers &amp; bath towels in cute character designs.
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
+                  {hoodedBlankets.map((product) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      storeSettings={storeSettings}
+                      onOpenProduct={onOpenProduct}
+                      onAddToBag={onAddToBag}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
-        ) : (
+        )}
+
+        {/* Category 2: Baby Cap & Mitten Sets */}
+        {capMittenSets.length > 0 && (
+          <section
+            id="cap-mitten-sets"
+            aria-labelledby="cap-mitten-heading"
+            className="flex flex-col gap-gutter-md md:gap-gutter-lg scroll-mt-24"
+          >
+            <div className="flex items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+              <div className="flex flex-col gap-0.5">
+                <div className="flex items-baseline gap-gutter-sm">
+                  <h2
+                    id="cap-mitten-heading"
+                    className="font-headline text-headline-md md:text-headline-lg text-light-on-surface"
+                  >
+                    Baby Cap &amp; Mitten Sets
+                  </h2>
+                  <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
+                    {capMittenSets.length}
+                  </span>
+                </div>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  Gentle everyday newborn sets designed for delicate skin.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('catalog', 'Mittens')}
+                className="font-label text-label-md md:text-label-lg text-light-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              >
+                View all
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
+              {capMittenSets.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  storeSettings={storeSettings}
+                  onOpenProduct={onOpenProduct}
+                  onAddToBag={onAddToBag}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* More Essentials (shown only if other category items exist) */}
+        {otherEssentials.length > 0 && (
+          <section
+            id="more-essentials"
+            aria-labelledby="more-essentials-heading"
+            className="flex flex-col gap-gutter-md md:gap-gutter-lg scroll-mt-24"
+          >
+            <div className="flex items-end justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+              <div className="flex flex-col gap-0.5">
+                <div className="flex items-baseline gap-gutter-sm">
+                  <h2
+                    id="more-essentials-heading"
+                    className="font-headline text-headline-md md:text-headline-lg text-light-on-surface"
+                  >
+                    More Essentials
+                  </h2>
+                  <span className="font-label text-label-md text-light-on-surface-variant tabular-nums">
+                    {otherEssentials.length}
+                  </span>
+                </div>
+                <p className="font-body text-body-md text-light-on-surface-variant">
+                  Swaddles &amp; nursery bags.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onNavigate('catalog', 'All')}
+                className="font-label text-label-md md:text-label-lg text-light-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              >
+                View all
+              </button>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-gutter-md md:gap-gutter-lg items-stretch">
+              {otherEssentials.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                  storeSettings={storeSettings}
+                  onOpenProduct={onOpenProduct}
+                  onAddToBag={onAddToBag}
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Empty Search State */}
+        {totalMatches === 0 && (
           <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
             <span
               className="material-symbols-outlined text-headline-lg text-light-on-surface-variant"
@@ -257,33 +490,46 @@ export function HomePage({
               search_off
             </span>
             <p className="font-title text-title-lg text-light-on-surface">
-              No matching bestsellers
+              No matching products
             </p>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              Try clearing your filter or browsing our full baby essentials catalog.
+              Try clearing your search or browsing our full catalog in Shop.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-gutter-sm mt-gutter-xs">
               <button
                 type="button"
-                onClick={() => {
-                  setActiveFilter('All');
-                  onSearchChange('');
-                }}
+                onClick={() => onSearchChange('')}
                 className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-md cursor-pointer"
               >
-                Show All Bestsellers
+                Show All Collections
               </button>
               <button
                 type="button"
                 onClick={() => onNavigate('catalog', 'All')}
                 className="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-sm font-label text-label-md cursor-pointer"
               >
-                Browse Full Catalog
+                Browse Full Shop
               </button>
             </div>
           </div>
         )}
-      </section>
+
+        {/* Full Shop CTA */}
+        {totalMatches > 0 && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => onNavigate('catalog', 'All')}
+              className="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container-low text-light-primary px-gutter-xl py-gutter-md font-label text-label-lg transition-colors duration-state-change cursor-pointer"
+            >
+              <span>View All Products in Shop</span>
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                arrow_forward
+              </span>
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* Trust Strip */}
       <section
