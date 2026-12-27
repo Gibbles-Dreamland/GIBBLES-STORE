@@ -53,6 +53,7 @@ export const BUILTIN_GALLERY_CHOICES: Array<{
   { label: 'Kishy Size Chart', url: '/images/kishy-blanket-sizes.webp', group: 'Kishy' },
   { label: 'Kishy Features', url: '/images/kishy-blanket-features.webp', group: 'Kishy' },
   { label: 'Kishy Baby Room', url: '/images/kishy-blanket-room.webp', group: 'Kishy' },
+  { label: 'Pippo Main', url: '/images/pippo-hooded-main.webp', group: 'Pippo' },
 ];
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
